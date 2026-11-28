@@ -1,7 +1,8 @@
-// All visible text, in English and Bangla. Numbers and prices live in config/site.ts.
+// Every word on the site, in English (en) and Bangla (bn). Numbers and prices live in src/config/site.ts.
+// To change wording: edit both `en` and `bn` below. TypeScript fails the build if `bn` is missing a key.
 // The Bangla text needs a native speaker's proofread before launch.
 
-import { site } from './config/site'
+import { site } from '../config/site'
 
 export type Lang = 'en' | 'bn'
 
@@ -11,7 +12,7 @@ export const num = (lang: Lang, v: string | number) =>
   lang === 'bn' ? String(v).replace(/[0-9]/g, (d) => bnDigits[+d]) : String(v)
 export const tk = (lang: Lang, n: number) => num(lang, `৳${n.toLocaleString('en-US')}`)
 
-const d = site.deductibleDays
+const d = site.creditDays
 const resched = site.rescheduleNoticeHours
 const valid = site.packageValidityDays
 
@@ -21,7 +22,6 @@ const en = {
   nav: ['Why your car', 'Safety', 'Packages', 'FAQ'],
   menuOpen: 'Open menu',
   menuClose: 'Close menu',
-  window: '6:00 AM – 8:00 AM',
   map: {
     g2: 'Gulshan 2', g1: 'Gulshan 1', banani: 'Banani', gAve: 'Gulshan Ave', kAve: 'Kemal Ataturk Ave', gate: 'Your gate', lake: 'Lake',
     heroLabel: 'Schematic map of Gulshan and Banani with a first-lesson route around quiet residential roads near your gate',
@@ -121,7 +121,6 @@ const bn: typeof en = {
   nav: ['কেন নিজের গাড়ি', 'নিরাপত্তা', 'প্যাকেজ', 'প্রশ্নোত্তর'],
   menuOpen: 'মেনু খুলুন',
   menuClose: 'মেনু বন্ধ করুন',
-  window: 'সকাল ৬:০০ – ৮:০০',
   map: {
     g2: 'গুলশান ২', g1: 'গুলশান ১', banani: 'বনানী', gAve: 'গুলশান এভিনিউ', kAve: 'কামাল আতাতুর্ক এভিনিউ', gate: 'আপনার গেট', lake: 'লেক',
     heroLabel: 'গুলশান ও বনানীর নকশা মানচিত্র, আপনার গেটের কাছে শান্ত আবাসিক রাস্তায় প্রথম ক্লাসের রুট',
