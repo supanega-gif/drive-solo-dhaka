@@ -16,7 +16,7 @@ A solo mentor teaches private, 1-on-1 driving lessons at the client's doorstep, 
 Lessons happen in your own car, from your own gate, on your own streets, at a time that never touches office hours. Driving schools use shared training cars at distant centers in rushed sessions; this is the opposite on every axis.
 
 ## Operating Context
-- Sessions run 6:00 AM to 8:00 AM. Beginners start in quiet residential lanes, then Gulshan Avenue and Kemal Ataturk Avenue, then basement and mall parking, flyovers and the real office commute.
+- No fixed time: the client picks it. 5–7 AM is recommended because roads are nearly empty. Beginners start in quiet residential lanes, then Gulshan Avenue and Kemal Ataturk Avenue, then basement and mall parking, flyovers and the real office commute.
 - Booking happens on WhatsApp (wa.me/8801922603331) with a pre-filled message. There is no backend.
 - A one-page signed safety and liability agreement precedes Session 1. Payment by cash, bKash or bank transfer, upfront or 50/50.
 - Reschedule with 10 hours' notice. Packages are valid for 45 days.

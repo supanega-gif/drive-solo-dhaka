@@ -2,8 +2,7 @@ import { MessageCircle } from 'lucide-react'
 import { site } from '../config/site'
 import { tk } from '../content/copy'
 import { useLang } from '../i18n'
-import { GulshanMap } from '../components/GulshanMap'
-import { WaLink, btnPrimary, btnQuiet } from '../components/ui'
+import { Placeholder, WaLink, btnPrimary, btnQuiet } from '../components/ui'
 
 export function Hero() {
   const { lang, c } = useLang()
@@ -22,9 +21,11 @@ export function Hero() {
             <a href="#/packages" className={btnQuiet}>{c.hero.second}</a>
           </div>
         </div>
-        <div className="rounded-xl bg-paper/60 p-3 sm:p-5">
-          <GulshanMap />
-        </div>
+        {site.heroPhoto ? (
+          <img src={import.meta.env.BASE_URL + site.heroPhoto} alt="" className="aspect-[5/4] w-full rounded-xl object-cover" />
+        ) : (
+          <Placeholder ratio="aspect-[5/4]" note={c.heroPhoto} />
+        )}
       </div>
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-10 bg-dawn" />
     </section>

@@ -11,6 +11,7 @@ export const site = {
   termsUrl: '#', // TODO: link the Safety & Liability Terms page
 
   // Leave empty until real ones exist: the page shows a placeholder box instead.
+  heroPhoto: '', // file name of the hero photo in /public (shown 5:4, cropped to fit)
   mentorPhoto: '', // file name of a photo in /public, e.g. 'mentor.jpg'
   videoUrl: '', // link to a client video
   testimonials: [] as { quote: string; name: string; detail?: string }[], // real quotes only, never invented

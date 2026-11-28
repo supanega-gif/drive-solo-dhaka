@@ -36,7 +36,7 @@ src/
   content/copy.ts    all words, en + bn (TypeScript errors if a Bangla key is missing)
   pages/             HomePage, PackagesPage: which sections each page shows
   sections/          one file per page section
-  components/        shared pieces: Header, Logo, BookingModal, StickyBookBar, GulshanMap, ui (buttons, Section)
+  components/        shared pieces: Header, Logo, BookingModal, StickyBookBar, ui (buttons, Section)
 ```
 
 ## Conventions
