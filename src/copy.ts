@@ -18,7 +18,7 @@ const valid = site.packageValidityDays
 const en = {
   switchTo: 'বাংলা',
   switchLabel: 'বাংলায় দেখুন (View in Bangla)',
-  nav: ['Why your car', 'Route', 'Safety', 'Packages', 'FAQ'],
+  nav: ['Why your car', 'Safety', 'Packages', 'FAQ'],
   menuOpen: 'Open menu',
   menuClose: 'Close menu',
   window: '6:00 AM – 8:00 AM',
@@ -43,16 +43,6 @@ const en = {
       ['The lesson', 'Rushed 20–30 minutes at a distant, crowded centre', 'A full 60 minutes, 1-on-1, starting at your gate'],
       ['The roads', 'No practice on your route or your basement ramp', 'Gulshan and Banani avenues, roundabouts and your exact parking spot'],
       ['The time', 'Fixed slots in the middle of the working day', "6:00 AM – 8:00 AM, before your driver's shift begins"],
-    ],
-  },
-  route: {
-    title: 'Ten sessions, one route that grows',
-    intro: 'Each phase starts where the last one ended. You never meet main-road traffic before your car control is ready for it.',
-    phaseLabel: 'Schematic route for phase',
-    phases: [
-      ['Sessions 1–3', 'Your car and quiet lanes', 'Mirror set-up, left-side bumper judgement, smooth automatic throttle and braking, and low-speed manoeuvres in empty residential lanes.'],
-      ['Sessions 4–7', 'Avenues, roundabouts and U-turns', 'Merging onto Gulshan Avenue and Kemal Ataturk Avenue, morning traffic flow, safe spacing from buses and rickshaws, and confident U-turns.'],
-      ['Sessions 8–10', 'Tight parking and your real commute', 'Apartment basement and mall parking, reverse and parallel, flyover merges, and practice runs of your actual office commute.'],
     ],
   },
   safety: {
@@ -131,7 +121,7 @@ const en = {
 const bn: typeof en = {
   switchTo: 'English',
   switchLabel: 'View in English',
-  nav: ['কেন নিজের গাড়ি', 'রুট', 'নিরাপত্তা', 'প্যাকেজ', 'প্রশ্নোত্তর'],
+  nav: ['কেন নিজের গাড়ি', 'নিরাপত্তা', 'প্যাকেজ', 'প্রশ্নোত্তর'],
   menuOpen: 'মেনু খুলুন',
   menuClose: 'মেনু বন্ধ করুন',
   window: 'সকাল ৬:০০ – ৮:০০',
@@ -156,16 +146,6 @@ const bn: typeof en = {
       ['ক্লাস', 'দূরের ভিড়ের সেন্টারে তাড়াহুড়োর ২০–৩০ মিনিট', 'পুরো ৬০ মিনিট, একান্তে, আপনার গেট থেকে শুরু'],
       ['রাস্তা', 'আপনার রুট বা বেসমেন্ট র‍্যাম্পে কোনো অনুশীলন নেই', 'গুলশান ও বনানীর এভিনিউ, গোলচত্বর আর আপনার নিজের পার্কিং স্পট'],
       ['সময়', 'অফিসের মাঝখানে নির্দিষ্ট সময়', 'সকাল ৬:০০ – ৮:০০, ড্রাইভারের ডিউটি শুরুর আগেই'],
-    ],
-  },
-  route: {
-    title: '১০টি ক্লাস, ধাপে ধাপে বাড়তে থাকা একটি রুট',
-    intro: 'প্রতিটি ধাপ শুরু হয় আগের ধাপ যেখানে শেষ হয়েছে সেখান থেকে। গাড়ির নিয়ন্ত্রণ তৈরি হওয়ার আগে আপনি কখনো মেইন রোডের ট্রাফিকে যাবেন না।',
-    phaseLabel: 'ধাপের নকশা রুট',
-    phases: [
-      ['ক্লাস ১–৩', 'আপনার গাড়ি ও শান্ত গলি', 'মিরর ঠিক করা, বাম দিকের বাম্পারের দূরত্ব বোঝা, অটোমেটিক গাড়িতে মসৃণ এক্সেলেরেটর ও ব্রেক, আর ফাঁকা আবাসিক গলিতে ধীর গতির চালনা।'],
-      ['ক্লাস ৪–৭', 'এভিনিউ, গোলচত্বর ও ইউ-টার্ন', 'গুলশান এভিনিউ ও কামাল আতাতুর্ক এভিনিউতে ওঠা, সকালের ট্রাফিক, বাস ও রিকশা থেকে নিরাপদ দূরত্ব, আর আত্মবিশ্বাসী ইউ-টার্ন।'],
-      ['ক্লাস ৮–১০', 'টাইট পার্কিং ও আপনার আসল অফিস রুট', 'অ্যাপার্টমেন্টের বেসমেন্ট ও মলের পার্কিং, রিভার্স ও প্যারালাল, ফ্লাইওভারে ওঠা, আর আপনার আসল অফিস রুটে অনুশীলন।'],
     ],
   },
   safety: {

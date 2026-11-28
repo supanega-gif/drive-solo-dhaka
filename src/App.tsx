@@ -6,7 +6,7 @@ import { copy, num, tk, type Copy, type Lang } from './copy'
 const L = createContext<{ lang: Lang; c: Copy; setLang: (l: Lang) => void }>({ lang: 'en', c: copy.en, setLang: () => {} })
 const useL = () => useContext(L)
 
-const navIds = ['#morning', '#route', '#safety', '#/packages', '#faq']
+const navIds = ['#morning', '#safety', '#/packages', '#faq']
 const diag = site.tiers[0]
 const btnPrimary =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ink px-6 py-3 text-center font-semibold text-paper transition-colors hover:bg-[#2c3d52] active:translate-y-px'
@@ -141,7 +141,8 @@ function LangSwitch() {
 function Header() {
   const { c } = useL()
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('')
+  const [spy, setActive] = useState('')
+  const active = location.hash === '#/packages' ? '#/packages' : spy
   useEffect(() => {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`)
@@ -184,7 +185,7 @@ function Header() {
       {open && (
         <nav id="mobile-menu" className="border-t border-ink/15 px-4 pb-4 lg:hidden" aria-label="Mobile">
           {navIds.map((href, i) => (
-            <a key={href} href={href} onClick={() => setOpen(false)} className="block py-3 text-lg font-medium">{c.nav[i]}</a>
+            <a key={href} href={href} onClick={() => setOpen(false)} aria-current={active === href ? 'location' : undefined} className={`block py-3 text-lg font-medium underline-offset-8 ${active === href ? 'underline decoration-ink decoration-[3px]' : ''}`}>{c.nav[i]}</a>
           ))}
         </nav>
       )}
@@ -267,30 +268,10 @@ function Morning() {
   )
 }
 
-function Route() {
-  const r = useL().c.route
-  return (
-    <Section id="route" tone="mist" title={r.title} intro={r.intro}>
-      <ol className="grid gap-12 md:grid-cols-3 md:gap-8">
-        {r.phases.map(([s, t, b], i) => (
-          <li key={t}>
-            <div className="rounded-xl bg-paper p-3">
-              <RouteMap phase={(i + 1) as 1 | 2 | 3} label={`${r.phaseLabel} ${i + 1}: ${t}`} />
-            </div>
-            <h3 className="mt-5 text-xl font-bold">{t}</h3>
-            <p className="mt-1 text-sm font-semibold">{s}</p>
-            <p className="mt-2 text-ink-soft">{b}</p>
-          </li>
-        ))}
-      </ol>
-    </Section>
-  )
-}
-
 function Safety() {
   const s = useL().c.safety
   return (
-    <Section id="safety" title={s.title} intro={s.intro}>
+    <Section id="safety" tone="mist" title={s.title} intro={s.intro}>
       <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
         <div className="grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1">
           <figure className="flex flex-col gap-3 rounded-lg border-2 border-ink p-4 sm:aspect-[1.586] lg:aspect-auto">
@@ -328,7 +309,7 @@ function Mentor() {
   const m = useL().c.mentor
   const [strong, rest] = m.mentored(site.mentoredCount)
   return (
-    <Section id="mentor" tone="mist" title={m.title}>
+    <Section id="mentor" title={m.title}>
       <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start">
         {site.about.photoUrl ? (
           <img src={site.about.photoUrl} alt={m.name} className="aspect-[4/5] w-full rounded-xl object-cover" />
@@ -618,7 +599,6 @@ export default function App() {
             <>
               <Hero />
               <Morning />
-              <Route />
               <Safety />
               <Mentor />
               <PackagesTeaser />
