@@ -36,7 +36,8 @@ export function Pricing({ onBook }: { onBook: (t: Tier) => void }) {
           )
         })}
       </div>
-      <p className="mt-6 text-ink-soft">{p.topUp(num(lang, site.topUp.hours), tk(lang, site.topUp.price))}</p>
+      <p className="mt-6 text-ink-soft">{p.payment}</p>
+      <p className="mt-2 text-ink-soft">{p.topUp(num(lang, site.topUp.hours), tk(lang, site.topUp.price))}</p>
     </Section>
   )
 }

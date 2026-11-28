@@ -9,7 +9,7 @@ import { WaLink, btnPrimary } from './ui'
 export function StickyBookBar({ page }: { page: string }) {
   const { lang, c } = useLang()
   const [pastHero, setPastHero] = useState(false)
-  const show = page === 'packages' || pastHero // packages page has no hero: always show
+  const show = page !== 'home' || pastHero // other pages have no hero: always show
   useEffect(() => {
     const heroButtons = document.getElementById('hero-cta')
     if (!heroButtons) return

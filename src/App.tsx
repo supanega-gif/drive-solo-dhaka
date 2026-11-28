@@ -8,6 +8,7 @@ import { BookingModal } from './components/BookingModal'
 import { StickyBookBar } from './components/StickyBookBar'
 import { HomePage } from './pages/HomePage'
 import { PackagesPage } from './pages/PackagesPage'
+import { TermsPage } from './pages/TermsPage'
 import { Closing } from './sections/Closing'
 import { Footer } from './sections/Footer'
 
@@ -16,9 +17,10 @@ function savedLang(): Lang {
   try { return localStorage.getItem('lang') === 'bn' ? 'bn' : 'en' } catch { return 'en' }
 }
 
-// Two pages on one static site (GitHub Pages has no server routing): '#/packages' shows the packages page,
+// Several pages on one static site (GitHub Pages has no server routing): '#/packages' and '#/terms' are pages,
 // any other hash is the home page, scrolled to that section.
-const currentPage = () => (location.hash === '#/packages' ? 'packages' : 'home')
+const pages = { '#/packages': 'packages', '#/terms': 'terms' } as const
+const currentPage = (): 'home' | 'packages' | 'terms' => pages[location.hash as keyof typeof pages] ?? 'home'
 
 export default function App() {
   const [lang, setLangState] = useState<Lang>(savedLang)
@@ -32,7 +34,7 @@ export default function App() {
   useEffect(() => {
     const onHashChange = () => {
       setPage(currentPage())
-      if (currentPage() === 'packages') scrollTo(0, 0)
+      if (currentPage() !== 'home') scrollTo(0, 0)
       else requestAnimationFrame(() => document.querySelector(location.hash || '#top')?.scrollIntoView())
     }
     addEventListener('hashchange', onHashChange)
@@ -46,7 +48,9 @@ export default function App() {
       <div className="pb-20 md:pb-0">
         <Header />
         <main>
-          {page === 'packages' ? <PackagesPage onBook={setBooking} /> : <HomePage />}
+          {page === 'packages' && <PackagesPage onBook={setBooking} />}
+          {page === 'terms' && <TermsPage />}
+          {page === 'home' && <HomePage />}
           <Closing />
         </main>
         <Footer />

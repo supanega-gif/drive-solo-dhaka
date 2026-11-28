@@ -22,7 +22,7 @@ The workflow builds first, then deploys in a second job.
 | You want to change...              | Edit                                   |
 | ---------------------------------- | -------------------------------------- |
 | Any text (English and Bangla)      | `src/content/copy.ts`                  |
-| Prices, WhatsApp number, links     | `src/config/site.ts`                   |
+| Prices, WhatsApp number           | `src/config/site.ts`                   |
 | Mentor photo                       | put it in `public/`, set `mentorPhoto` in `site.ts` |
 | Colours and fonts                  | `src/index.css` (`@theme` block)       |
 | A section's layout                 | `src/sections/<Name>.tsx`              |
@@ -34,7 +34,7 @@ src/
   i18n.ts            useLang() hook: gives every component the current language's text as `c`
   config/site.ts     business settings
   content/copy.ts    all words, en + bn (TypeScript errors if a Bangla key is missing)
-  pages/             HomePage, PackagesPage: which sections each page shows
+  pages/             HomePage, PackagesPage, TermsPage: which sections each page shows
   sections/          one file per page section
   components/        shared pieces: Header, Logo, BookingModal, StickyBookBar, ui (buttons, Section)
 ```

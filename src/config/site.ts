@@ -8,7 +8,6 @@ export const site = {
   rescheduleNoticeHours: 10,
   packageValidityDays: 45,
   creditDays: 7, // the diagnostic fee is credited if the client buys a package within this many days
-  termsUrl: '#', // TODO: link the Safety & Liability Terms page
 
   // Leave empty until real ones exist: the page shows a placeholder box instead.
   heroPhoto: '', // file name of the hero photo in /public (shown 5:4, cropped to fit)

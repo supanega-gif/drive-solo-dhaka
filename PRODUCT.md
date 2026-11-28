@@ -31,7 +31,7 @@ Lessons happen in your own car, from your own gate, on your own streets, at a ti
 None binding yet. The earlier dark/amber/Plus Jakarta Sans look was released by the owner for a full redesign.
 
 ## Evidence on Hand
-- True and may be stated: BRTA Professional Driving Licence and NID shown to clients; 4+ car owners mentored; every session recorded on a road camera.
+- True and may be stated: NID shown to clients (NO professional licence yet: never claim one); 4+ car owners mentored; every session recorded on a road camera.
 - NOT true; must not appear: any monthly slot limit or scarcity claim ("only 4 slots").
 - Unverified; keep out of headlines: "BRTA e-Learner Permit in 10 minutes".
 - Coming from the owner: real photos (the mentor, a client car, Gulshan/Banani streets at dawn). Until they arrive, use marked slots; never stock or AI-generated people.

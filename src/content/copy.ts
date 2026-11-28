@@ -26,7 +26,7 @@ const en = {
   hero: {
     h1: 'Own a car in Dhaka, yet still rely on a driver?',
     sub: 'Learn to drive in your own car, at your own time.',
-    cta: 'Book a diagnostic drive',
+    cta: 'Book a trial lesson',
     second: 'See the packages',
   },
   compare: {
@@ -42,13 +42,14 @@ const en = {
   safety: {
     title: 'What keeps you, and your car, safe',
     intro: 'Your car has no instructor pedals, so safety comes from the order you learn in and from what is agreed before the first session.',
-    licence: 'BRTA Professional Driving Licence',
-    licenceNote: 'Shown to you, with my NID, before Session 1.',
+    licence: 'Signed safety agreement',
+    licenceNote: 'Read and signed by both of us before lesson 1.',
+    termsLink: 'Read the safety & liability terms',
     rec: 'REC 05:42',
     recTitle: 'Every session on the road camera',
     recPlace: 'Gulshan Avenue',
     items: [
-      ['A signed agreement first', 'A one-page safety and liability agreement, signed before Session 1, with my BRTA licence and NID shown to you.'],
+      ['ID shown first', 'You see my national ID (NID) before the first lesson.'],
       ['Quiet roads before main roads', 'Beginners start between 5 and 7 AM, when the lanes are nearly empty, and stay off main roads until car control is solid.'],
       ['Road-camera review', 'Every session is recorded for mutual safety. You get short review clips privately, to improve faster.'],
       ['Private by default', 'You pick the time, so lessons can happen before your driver arrives. Footage is never shared publicly without your written consent.'],
@@ -57,7 +58,7 @@ const en = {
   mentor: {
     title: 'Who sits beside you',
     name: 'Ahnaf Akbar',
-    bio: '[Bio to add: 2–3 sentences on your driving background, your BRTA professional licence, and why you teach car owners in Gulshan and Banani.]',
+    bio: '[Bio to add: 2–3 sentences on your driving background and why you teach car owners in Gulshan and Banani.]',
     photoSlot: 'Photo coming: Ahnaf at the wheel',
     mentored: (n: string) => [`${n} car owners`, ' have already moved from the passenger seat to driving themselves.'] as [string, string],
     videoSlot: 'Video coming: a client’s first solo drive to Gulshan 2',
@@ -65,15 +66,16 @@ const en = {
   },
   pricing: {
     title: 'Packages and prices',
-    intro: `All packages are valid for ${valid} days. Multi-hour packages can be split 50/50.`,
-    topUp: (h: string, p: string) => `Extended practice top-up for active clients: ${h} hours for ${p}.`,
+    intro: `Every lesson is 60 minutes, 1-on-1, in your own car, starting at your gate. Use all lessons within ${valid} days.`,
+    payment: 'Pay in full, or 50% before lesson 1 and 50% before lesson 4. Cash, bKash or bank transfer.',
+    topUp: (h: string, p: string) => `Need more practice after Core or VIP? ${h} extra lessons for ${p}.`,
     tiers: {
-      diagnostic: { name: 'Diagnostic & Refresher Session', duration: '1 hour', tagline: 'Best for testing the coaching style or checking your skills', cta: 'Book Diagnostic Drive',
-        features: ['60-minute doorstep evaluation drive in your own car', 'Blind-spot and confidence check, plus a custom plan', `Full fee credited toward Core or VIP if you upgrade within ${d} days`] },
-      core: { name: 'Dhaka Independence Core', duration: '10 hours', tagline: 'From relying on a driver to driving yourself with confidence', cta: 'Apply for Core Package',
-        features: ['10 × 60-minute doorstep sessions at times you choose', 'Residential lanes → Gulshan/Banani avenues → U-turns and roundabouts', 'Tight apartment basement and parallel parking', 'Road-camera review clips and a progress scorecard after sessions'] },
-      vip: { name: 'Executive VIP Commute Mastery', duration: '15 hours', tagline: 'Full readiness for busy executives and real office commutes', cta: 'Apply for VIP Package',
-        features: ['Everything in Core (15 hours in total)', 'Real office route practice (Gulshan/Banani to Tejgaon, Motijheel or Uttara)', 'Night and flyover driving (headlight glare and elevated merges)', 'Help with the BRTA e-learner permit application'] },
+      diagnostic: { name: 'Trial Lesson', duration: '1 lesson', tagline: 'Try one lesson before you commit', cta: 'Book trial lesson',
+        features: ['One 60-minute lesson in your car', 'I check your driving and tell you what to work on', `The ৳1,200 is taken off Core or VIP if you book within ${d} days`] },
+      core: { name: 'Core Package', duration: '10 lessons', tagline: 'From the passenger seat to driving yourself', cta: 'Book Core',
+        features: ['10 lessons of 60 minutes', 'Quiet lanes first, then main roads, roundabouts and U-turns', 'Basement and parallel parking', 'Short video clips of your drives to review'] },
+      vip: { name: 'VIP Package', duration: '15 lessons', tagline: 'Core, plus your real office commute', cta: 'Book VIP',
+        features: ['Everything in Core, plus 5 more lessons', 'Practice on your real route to the office', 'Night and flyover driving', "Help applying for your BRTA learner's permit"] },
     },
   },
   faq: {
@@ -88,8 +90,8 @@ const en = {
   },
   close: {
     title: "Ready to take the driver's seat of your own car?",
-    sub: `Start with one diagnostic drive at your gate. Continue within ${d} days and it is fully credited.`,
-    cta: 'Book the diagnostic drive',
+    sub: `Start with one trial lesson at your gate. Book a package within ${d} days and the fee is taken off.`,
+    cta: 'Book a trial lesson',
     callback: 'Ask for a call back on WhatsApp',
   },
   footer: { coverage: 'Gulshan 1 & 2, Banani, Baridhara DOHS', sessions: 'Flexible times, 5–7 AM recommended', terms: 'Safety & liability terms' },
@@ -102,9 +104,39 @@ const en = {
   },
   teaser: { title: 'Three ways to start', more: 'See full package details' },
   pkgPage: { h1: 'OwnWheel packages', sub: 'Every lesson is 60 minutes, 1-on-1, in your own car, starting at your gate at a time you choose. 5–7 AM is recommended.', back: '← Back to home' },
-  bar: 'Book diagnostic drive',
+  terms: {
+    h1: 'Safety & liability terms',
+    sub: 'The key points of the agreement we both sign before your first lesson. Ask on WhatsApp for the full copy.',
+    groups: [
+      ['Before the first lesson', [
+        "Have a valid BRTA learner's permit or driving licence for public roads. Without one, lessons stay inside private or gated lanes until your permit arrives.",
+        'Your car must be roadworthy, with valid registration, tax token, fitness certificate and insurance, and enough fuel for the lesson.',
+        'We both sign a one-page agreement, and you see my NID.',
+      ]],
+      ['During lessons', [
+        'Beginners start on quiet residential roads at low-traffic hours, before moving to main roads and parking.',
+        'Follow my spoken instructions straight away. In an emergency I may pull the handbrake or help with the steering.',
+        'Lessons may be recorded on camera for safety and review. Footage stays private and is never shared without your written consent.',
+      ]],
+      ['Who is responsible', [
+        'Driving lessons carry some risk, and you are the one driving your car.',
+        'You are responsible for damage to your car or to others during lessons, unless it is caused by gross negligence on my part.',
+        'Traffic fines while you are driving are yours to pay.',
+      ]],
+      ['Payment', [
+        'Trial lesson: paid before the lesson starts.',
+        'Packages: paid in full, or 50% before lesson 1 and 50% before lesson 4. Cash, bKash or bank transfer.',
+        `All package lessons must be used within ${valid} days of the first lesson.`,
+      ]],
+      ['Timing and rescheduling', [
+        'Lessons start on time. If you are late, the lost time comes out of the lesson.',
+        `Either of us can reschedule free of charge with at least ${resched} hours' notice.`,
+      ]],
+    ] as [string, string[]][],
+  },
+  bar: 'Book trial lesson',
   wa: {
-    diagnostic: (p: string) => `Hi Ahnaf, I'd like to book the 1-hour diagnostic drive (${p}).`,
+    diagnostic: (p: string) => `Hi Ahnaf, I'd like to book a trial lesson (${p}).`,
     general: "Hi Ahnaf, I'm interested in private driving lessons in Gulshan/Banani.",
     callback: 'Hi Ahnaf, please call me back about private driving lessons.',
     pkg: (name: string, p: string, dur: string) => `Hi Ahnaf, I'd like to book: ${name} (${p}, ${dur}).`,
@@ -122,7 +154,7 @@ const bn: typeof en = {
   hero: {
     h1: 'ঢাকায় নিজের গাড়ি আছে, তবুও ড্রাইভারের উপর নির্ভর করছেন?',
     sub: 'নিজের গাড়িতে, নিজের সময়ে ড্রাইভিং শিখুন।',
-    cta: 'ডায়াগনস্টিক ড্রাইভ বুক করুন',
+    cta: 'ট্রায়াল ক্লাস বুক করুন',
     second: 'প্যাকেজগুলো দেখুন',
   },
   compare: {
@@ -138,13 +170,14 @@ const bn: typeof en = {
   safety: {
     title: 'যা আপনাকে আর আপনার গাড়িকে নিরাপদ রাখে',
     intro: 'আপনার গাড়িতে প্রশিক্ষকের আলাদা প্যাডেল নেই, তাই নিরাপত্তা আসে শেখার ক্রম থেকে এবং প্রথম ক্লাসের আগে যা চুক্তি হয় তা থেকে।',
-    licence: 'BRTA প্রফেশনাল ড্রাইভিং লাইসেন্স',
-    licenceNote: 'প্রথম ক্লাসের আগে আমার NID সহ আপনাকে দেখানো হবে।',
+    licence: 'স্বাক্ষরিত নিরাপত্তা চুক্তি',
+    licenceNote: 'প্রথম ক্লাসের আগে আমরা দুজনেই পড়ে স্বাক্ষর করি।',
+    termsLink: 'নিরাপত্তা ও দায়বদ্ধতার শর্তাবলি পড়ুন',
     rec: 'REC ০৫:৪২',
     recTitle: 'প্রতিটি ক্লাস রোড ক্যামেরায় রেকর্ড হয়',
     recPlace: 'গুলশান এভিনিউ',
     items: [
-      ['প্রথমে লিখিত চুক্তি', 'প্রথম ক্লাসের আগে এক পাতার নিরাপত্তা ও দায়বদ্ধতার চুক্তিতে স্বাক্ষর, সাথে আমার BRTA লাইসেন্স ও NID দেখানো।'],
+      ['প্রথমে পরিচয়পত্র', 'প্রথম ক্লাসের আগে আপনি আমার জাতীয় পরিচয়পত্র (NID) দেখতে পাবেন।'],
       ['মেইন রোডের আগে শান্ত রাস্তা', 'নতুনরা ভোর ৫–৭টার মধ্যে শুরু করেন, যখন গলি প্রায় ফাঁকা থাকে, এবং গাড়ির নিয়ন্ত্রণ পাকা না হওয়া পর্যন্ত মেইন রোডে যান না।'],
       ['রোড ক্যামেরা রিভিউ', 'দুপক্ষের নিরাপত্তার জন্য প্রতিটি ক্লাস রেকর্ড হয়। দ্রুত উন্নতির জন্য ছোট রিভিউ ক্লিপ আপনাকে একান্তে পাঠানো হয়।'],
       ['গোপনীয়তা নিশ্চিত', 'সময় আপনি ঠিক করেন, তাই ড্রাইভার আসার আগেই ক্লাস হতে পারে। আপনার লিখিত অনুমতি ছাড়া কোনো ফুটেজ কখনো প্রকাশ করা হয় না।'],
@@ -153,7 +186,7 @@ const bn: typeof en = {
   mentor: {
     title: 'আপনার পাশে কে বসবেন',
     name: 'আহনাফ আকবর',
-    bio: '[পরিচিতি যোগ করুন: আপনার ড্রাইভিং অভিজ্ঞতা, BRTA প্রফেশনাল লাইসেন্স, আর কেন গুলশান ও বনানীর গাড়ির মালিকদের শেখান, ২–৩ বাক্যে।]',
+    bio: '[পরিচিতি যোগ করুন: আপনার ড্রাইভিং অভিজ্ঞতা আর কেন গুলশান ও বনানীর গাড়ির মালিকদের শেখান, ২–৩ বাক্যে।]',
     photoSlot: 'ছবি আসছে: স্টিয়ারিংয়ে আহনাফ',
     mentored: (n: string) => [`${num('bn', n)} জন গাড়ির মালিক`, ' ইতিমধ্যে যাত্রীর আসন থেকে নিজে গাড়ি চালানো শুরু করেছেন।'] as [string, string],
     videoSlot: 'ভিডিও আসছে: একজন ক্লায়েন্টের প্রথম একা গুলশান ২ পর্যন্ত ড্রাইভ',
@@ -161,15 +194,16 @@ const bn: typeof en = {
   },
   pricing: {
     title: 'প্যাকেজ ও মূল্য',
-    intro: `সব প্যাকেজের মেয়াদ ${num('bn', valid)} দিন। একাধিক ঘণ্টার প্যাকেজ ৫০/৫০ কিস্তিতে দেওয়া যায়।`,
-    topUp: (h: string, p: string) => `চলমান ক্লায়েন্টদের জন্য অতিরিক্ত অনুশীলন: ${h} ঘণ্টা ${p}।`,
+    intro: `প্রতিটি ক্লাস ৬০ মিনিট, একান্তে, আপনার নিজের গাড়িতে, আপনার গেট থেকে শুরু। সব ক্লাস ${num('bn', valid)} দিনের মধ্যে শেষ করতে হবে।`,
+    payment: 'পুরো টাকা একবারে, অথবা প্রথম ক্লাসের আগে ৫০% ও চতুর্থ ক্লাসের আগে ৫০%। নগদ, বিকাশ বা ব্যাংক ট্রান্সফার।',
+    topUp: (h: string, p: string) => `Core বা VIP-এর পরে আরও অনুশীলন লাগবে? ${h}টি অতিরিক্ত ক্লাস ${p}।`,
     tiers: {
-      diagnostic: { name: 'ডায়াগনস্টিক ও রিফ্রেশার সেশন', duration: '১ ঘণ্টা', tagline: 'শেখানোর ধরন যাচাই বা নিজের দক্ষতা পরখের জন্য সেরা', cta: 'ডায়াগনস্টিক ড্রাইভ বুক করুন',
-        features: ['আপনার নিজের গাড়িতে বাসার গেট থেকে ৬০ মিনিটের মূল্যায়ন ড্রাইভ', 'ব্লাইন্ড-স্পট ও আত্মবিশ্বাস যাচাই, সাথে আপনার জন্য আলাদা পরিকল্পনা', `${num('bn', d)} দিনের মধ্যে Core বা VIP নিলে পুরো ফি সেখানে যোগ হবে`] },
-      core: { name: 'ঢাকা ইনডিপেনডেন্স কোর', duration: '১০ ঘণ্টা', tagline: 'ড্রাইভারের উপর নির্ভরতা থেকে আত্মবিশ্বাসের সাথে নিজে চালানো', cta: 'Core প্যাকেজ নিন',
-        features: ['আপনার পছন্দের সময়ে বাসার গেট থেকে ১০ × ৬০ মিনিটের ক্লাস', 'আবাসিক গলি → গুলশান/বনানীর এভিনিউ → ইউ-টার্ন ও গোলচত্বর', 'অ্যাপার্টমেন্টের টাইট বেসমেন্ট ও প্যারালাল পার্কিং', 'ক্লাসের পর রোড ক্যামেরার রিভিউ ক্লিপ ও অগ্রগতির স্কোরকার্ড'] },
-      vip: { name: 'এক্সিকিউটিভ VIP কমিউট মাস্টারি', duration: '১৫ ঘণ্টা', tagline: 'ব্যস্ত এক্সিকিউটিভ ও আসল অফিস যাতায়াতের পূর্ণ প্রস্তুতি', cta: 'VIP প্যাকেজ নিন',
-        features: ['Core-এর সবকিছু (মোট ১৫ ঘণ্টা)', 'আসল অফিস রুটে অনুশীলন (গুলশান/বনানী থেকে তেজগাঁও, মতিঝিল বা উত্তরা)', 'রাতে ও ফ্লাইওভারে ড্রাইভিং (হেডলাইটের ঝলক ও উঁচু রাস্তায় ওঠা)', 'BRTA ই-লার্নার পারমিটের আবেদনে সহায়তা'] },
+      diagnostic: { name: 'ট্রায়াল ক্লাস', duration: '১টি ক্লাস', tagline: 'প্যাকেজ নেওয়ার আগে একটি ক্লাস করে দেখুন', cta: 'ট্রায়াল ক্লাস বুক করুন',
+        features: ['আপনার গাড়িতে ৬০ মিনিটের একটি ক্লাস', 'আপনার ড্রাইভিং দেখে কোথায় উন্নতি দরকার তা বলে দেব', `${num('bn', d)} দিনের মধ্যে Core বা VIP নিলে ৳১,২০০ বাদ যাবে`] },
+      core: { name: 'Core প্যাকেজ', duration: '১০টি ক্লাস', tagline: 'যাত্রীর আসন থেকে নিজে চালানো পর্যন্ত', cta: 'Core বুক করুন',
+        features: ['৬০ মিনিটের ১০টি ক্লাস', 'প্রথমে শান্ত গলি, তারপর মেইন রোড, গোলচত্বর ও ইউ-টার্ন', 'বেসমেন্ট ও প্যারালাল পার্কিং', 'রিভিউয়ের জন্য আপনার ড্রাইভের ছোট ভিডিও ক্লিপ'] },
+      vip: { name: 'VIP প্যাকেজ', duration: '১৫টি ক্লাস', tagline: 'Core, সাথে আপনার আসল অফিস রুট', cta: 'VIP বুক করুন',
+        features: ['Core-এর সবকিছু, সাথে আরও ৫টি ক্লাস', 'আপনার আসল অফিস রুটে অনুশীলন', 'রাতে ও ফ্লাইওভারে ড্রাইভিং', 'BRTA লার্নার পারমিটের আবেদনে সহায়তা'] },
     },
   },
   faq: {
@@ -184,8 +218,8 @@ const bn: typeof en = {
   },
   close: {
     title: 'নিজের গাড়ির ড্রাইভিং সিটে বসতে প্রস্তুত?',
-    sub: `আপনার গেটে একটি ডায়াগনস্টিক ড্রাইভ দিয়ে শুরু করুন। ${num('bn', d)} দিনের মধ্যে প্যাকেজ নিলে পুরো টাকা সেখানে যোগ হবে।`,
-    cta: 'ডায়াগনস্টিক ড্রাইভ বুক করুন',
+    sub: `আপনার গেটে একটি ট্রায়াল ক্লাস দিয়ে শুরু করুন। ${num('bn', d)} দিনের মধ্যে প্যাকেজ নিলে ফি বাদ যাবে।`,
+    cta: 'ট্রায়াল ক্লাস বুক করুন',
     callback: 'WhatsApp-এ কল ব্যাক চান',
   },
   footer: { coverage: 'গুলশান ১ ও ২, বনানী, বারিধারা DOHS', sessions: 'সুবিধামতো সময়, ভোর ৫–৭টা সুপারিশকৃত', terms: 'নিরাপত্তা ও দায়বদ্ধতার শর্তাবলি' },
@@ -198,9 +232,39 @@ const bn: typeof en = {
   },
   teaser: { title: 'শুরু করার তিনটি উপায়', more: 'প্যাকেজের পুরো বিবরণ দেখুন' },
   pkgPage: { h1: 'OwnWheel প্যাকেজ', sub: 'প্রতিটি ক্লাস ৬০ মিনিট, একান্তে, আপনার নিজের গাড়িতে, আপনার পছন্দের সময়ে আপনার গেট থেকে শুরু। ভোর ৫–৭টা সুপারিশকৃত।', back: '← হোমে ফিরুন' },
-  bar: 'ডায়াগনস্টিক ড্রাইভ বুক করুন',
+  terms: {
+    h1: 'নিরাপত্তা ও দায়বদ্ধতার শর্তাবলি',
+    sub: 'প্রথম ক্লাসের আগে আমরা দুজনে যে চুক্তিতে স্বাক্ষর করি, তার মূল বিষয়গুলো। পুরো কপির জন্য WhatsApp-এ জানান।',
+    groups: [
+      ['প্রথম ক্লাসের আগে', [
+        'পাবলিক রাস্তায় চালাতে বৈধ BRTA লার্নার পারমিট বা ড্রাইভিং লাইসেন্স থাকতে হবে। না থাকলে পারমিট আসা পর্যন্ত ক্লাস ব্যক্তিগত বা গেটওয়ালা গলিতেই হবে।',
+        'আপনার গাড়ি চলার উপযোগী হতে হবে: বৈধ রেজিস্ট্রেশন, ট্যাক্স টোকেন, ফিটনেস সার্টিফিকেট ও ইন্স্যুরেন্স, আর ক্লাসের জন্য যথেষ্ট জ্বালানি।',
+        'আমরা দুজনে এক পাতার চুক্তিতে স্বাক্ষর করি, এবং আপনি আমার NID দেখেন।',
+      ]],
+      ['ক্লাস চলাকালীন', [
+        'নতুনরা কম ট্রাফিকের সময়ে শান্ত আবাসিক রাস্তায় শুরু করেন, তারপর মেইন রোড ও পার্কিংয়ে যান।',
+        'আমার মুখের নির্দেশনা সঙ্গে সঙ্গে মানতে হবে। জরুরি অবস্থায় আমি হ্যান্ডব্রেক টানতে বা স্টিয়ারিংয়ে সাহায্য করতে পারি।',
+        'নিরাপত্তা ও রিভিউয়ের জন্য ক্লাস ক্যামেরায় রেকর্ড হতে পারে। ফুটেজ গোপন থাকে এবং আপনার লিখিত অনুমতি ছাড়া কখনো শেয়ার করা হয় না।',
+      ]],
+      ['দায়িত্ব কার', [
+        'ড্রাইভিং শেখায় কিছু ঝুঁকি থাকে, এবং গাড়ি চালান আপনি নিজেই।',
+        'ক্লাসের সময় আপনার গাড়ি বা অন্যের ক্ষতির দায় আপনার, যদি না তা আমার গুরুতর অবহেলায় ঘটে।',
+        'আপনি চালানোর সময় ট্রাফিক জরিমানা হলে তা আপনাকেই দিতে হবে।',
+      ]],
+      ['পেমেন্ট', [
+        'ট্রায়াল ক্লাস: ক্লাস শুরুর আগে পরিশোধ।',
+        'প্যাকেজ: পুরো টাকা একবারে, অথবা প্রথম ক্লাসের আগে ৫০% ও চতুর্থ ক্লাসের আগে ৫০%। নগদ, বিকাশ বা ব্যাংক ট্রান্সফার।',
+        `প্যাকেজের সব ক্লাস প্রথম ক্লাস থেকে ${num('bn', valid)} দিনের মধ্যে শেষ করতে হবে।`,
+      ]],
+      ['সময় ও সময় পরিবর্তন', [
+        'ক্লাস ঠিক সময়ে শুরু হয়। আপনি দেরি করলে সেই সময় ক্লাস থেকে কাটা যাবে।',
+        `অন্তত ${num('bn', resched)} ঘণ্টা আগে জানালে আমাদের যে কেউ বিনা খরচে সময় বদলাতে পারি।`,
+      ]],
+    ] as [string, string[]][],
+  },
+  bar: 'ট্রায়াল ক্লাস বুক করুন',
   wa: {
-    diagnostic: (p: string) => `আসসালামু আলাইকুম আহনাফ ভাই, আমি ১ ঘণ্টার ডায়াগনস্টিক ড্রাইভ (${p}) বুক করতে চাই।`,
+    diagnostic: (p: string) => `আসসালামু আলাইকুম আহনাফ ভাই, আমি একটি ট্রায়াল ক্লাস (${p}) বুক করতে চাই।`,
     general: 'আসসালামু আলাইকুম আহনাফ ভাই, গুলশান/বনানীতে ব্যক্তিগত ড্রাইভিং ক্লাস সম্পর্কে জানতে চাই।',
     callback: 'আসসালামু আলাইকুম আহনাফ ভাই, ড্রাইভিং ক্লাস নিয়ে কথা বলতে আমাকে একটু কল দেবেন?',
     pkg: (name: string, p: string, dur: string) => `আসসালামু আলাইকুম আহনাফ ভাই, আমি বুক করতে চাই: ${name} (${p}, ${dur})।`,
