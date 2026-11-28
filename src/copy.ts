@@ -18,7 +18,7 @@ const valid = site.packageValidityDays
 const en = {
   switchTo: 'বাংলা',
   switchLabel: 'বাংলায় দেখুন (View in Bangla)',
-  nav: ['Why your car', 'Route', 'Safety', 'Pricing', 'FAQ'],
+  nav: ['Why your car', 'Route', 'Safety', 'Packages', 'FAQ'],
   menuOpen: 'Open menu',
   menuClose: 'Close menu',
   window: '6:00 AM – 8:00 AM',
@@ -116,6 +116,8 @@ const en = {
     cars: ['Automatic sedan', 'Automatic SUV', 'Manual'],
     times: ['6:00 AM', '6:30 AM', '7:00 AM'],
   },
+  teaser: { title: 'Three ways to start', more: 'See full package details' },
+  pkgPage: { h1: 'OwnWheel packages', sub: 'Every lesson is 60 minutes, 1-on-1, in your own car, starting at your gate between 6:00 and 8:00 AM.', back: '← Back to home' },
   bar: 'Book diagnostic drive',
   wa: {
     diagnostic: (p: string) => `Hi Ahnaf, I'd like to book the 1-hour diagnostic drive (${p}).`,
@@ -227,6 +229,8 @@ const bn: typeof en = {
     cars: ['অটোমেটিক সেডান', 'অটোমেটিক SUV', 'ম্যানুয়াল'],
     times: ['সকাল ৬:০০', 'সকাল ৬:৩০', 'সকাল ৭:০০'],
   },
+  teaser: { title: 'শুরু করার তিনটি উপায়', more: 'প্যাকেজের পুরো বিবরণ দেখুন' },
+  pkgPage: { h1: 'OwnWheel প্যাকেজ', sub: 'প্রতিটি ক্লাস ৬০ মিনিট, একান্তে, আপনার নিজের গাড়িতে, সকাল ৬:০০ থেকে ৮:০০-এর মধ্যে আপনার গেট থেকে শুরু।', back: '← হোমে ফিরুন' },
   bar: 'ডায়াগনস্টিক ড্রাইভ বুক করুন',
   wa: {
     diagnostic: (p: string) => `আসসালামু আলাইকুম আহনাফ ভাই, আমি ১ ঘণ্টার ডায়াগনস্টিক ড্রাইভ (${p}) বুক করতে চাই।`,

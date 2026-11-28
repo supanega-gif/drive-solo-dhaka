@@ -6,7 +6,7 @@ import { copy, num, tk, type Copy, type Lang } from './copy'
 const L = createContext<{ lang: Lang; c: Copy; setLang: (l: Lang) => void }>({ lang: 'en', c: copy.en, setLang: () => {} })
 const useL = () => useContext(L)
 
-const navIds = ['#morning', '#route', '#safety', '#pricing', '#faq']
+const navIds = ['#morning', '#route', '#safety', '#/packages', '#faq']
 const diag = site.tiers[0]
 const btnPrimary =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ink px-6 py-3 text-center font-semibold text-paper transition-colors hover:bg-[#2c3d52] active:translate-y-px'
@@ -105,6 +105,23 @@ function TimeRule() {
   )
 }
 
+/* ---------- logo: the O is a steering wheel ---------- */
+
+function Logo({ light = false }: { light?: boolean }) {
+  const ink = light ? '#FFFFFF' : '#1E2A3A'
+  return (
+    <span className="wide inline-flex items-center text-lg font-extrabold" aria-label={site.brandName}>
+      <svg aria-hidden viewBox="0 0 24 24" className="mr-px size-[1.15em]">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke={ink} strokeWidth="3" />
+        <path d="M3 12 Q12 8 21 12" fill="none" stroke={ink} strokeWidth="3" />
+        <path d="M12 14.5 V21" stroke="#E2643B" strokeWidth="3" />
+        <circle cx="12" cy="12.5" r="2.4" fill="#E2643B" />
+      </svg>
+      <span aria-hidden>wn<span className="text-route">Wheel</span></span>
+    </span>
+  )
+}
+
 /* ---------- page ---------- */
 
 function LangSwitch() {
@@ -129,13 +146,13 @@ function Header() {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`)
     }, { rootMargin: '-40% 0px -55% 0px' })
-    navIds.forEach((href) => { const el = document.querySelector(href); if (el) io.observe(el) })
+    navIds.filter((h) => !h.startsWith('#/')).forEach((href) => { const el = document.querySelector(href); if (el) io.observe(el) })
     return () => io.disconnect()
   }, [])
   return (
     <header className="sticky top-0 z-40 bg-haze/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#top" className="wide py-3 text-lg font-extrabold">{site.brandName}</a>
+        <a href="#top" className="py-3"><Logo /></a>
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
           {navIds.map((href, i) => (
             <a
@@ -188,7 +205,7 @@ function Hero() {
             <WaLink msg={c.wa.diagnostic(tk(lang, diag.price))} className={btnPrimary}>
               <MessageCircle className="size-5 shrink-0" aria-hidden /> {c.hero.cta} · {tk(lang, diag.price)}
             </WaLink>
-            <a href="#pricing" className={btnQuiet}>{c.hero.second}</a>
+            <a href="#/packages" className={btnQuiet}>{c.hero.second}</a>
           </div>
           <p className="mt-3 text-sm text-ink-soft">{c.hero.note}</p>
         </div>
@@ -380,6 +397,27 @@ function Pricing({ onSelect }: { onSelect: (t: Tier) => void }) {
   )
 }
 
+function PackagesTeaser() {
+  const { lang, c } = useL()
+  return (
+    <Section id="pricing" title={c.teaser.title}>
+      <div className="grid gap-px overflow-hidden rounded-xl border-2 border-ink bg-ink md:grid-cols-3">
+        {site.tiers.map((t) => {
+          const x = c.pricing.tiers[t.id as keyof typeof c.pricing.tiers]
+          return (
+            <a key={t.id} href="#/packages" className={`block p-6 hover:bg-mist ${t.popular ? 'bg-dawn/60' : 'bg-paper'}`}>
+              <p className="font-bold">{x.name}</p>
+              <p className="wide mt-3 text-3xl font-extrabold">{tk(lang, t.price)}</p>
+              <p className="text-ink-soft">{x.duration}</p>
+            </a>
+          )
+        })}
+      </div>
+      <a href="#/packages" className={`${btnQuiet} mt-8`}>{c.teaser.more} →</a>
+    </Section>
+  )
+}
+
 function Faq() {
   const f = useL().c.faq
   const [open, setOpen] = useState<number | null>(0)
@@ -437,7 +475,7 @@ function Footer() {
     <footer className="bg-ink text-paper">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm sm:flex-row sm:justify-between sm:px-6">
         <div>
-          <p className="wide text-base font-extrabold">{site.brandName}</p>
+          <Logo light />
           <p className="mt-1">{c.mentor.name}</p>
           <p className="mt-1 opacity-80">{c.footer.coverage}</p>
           <p className="mt-1 opacity-80">{c.footer.sessions}</p>
@@ -535,29 +573,58 @@ export default function App() {
   useEffect(() => { document.documentElement.lang = lang }, [lang])
   const c = copy[lang]
 
+  // two pages on one static site: home, and #/packages
+  const [onPackages, setOnPackages] = useState(() => location.hash === '#/packages')
+  useEffect(() => {
+    const go = () => {
+      const pk = location.hash === '#/packages'
+      setOnPackages(pk)
+      if (pk) scrollTo(0, 0)
+      else requestAnimationFrame(() => document.querySelector(location.hash || '#top')?.scrollIntoView())
+    }
+    addEventListener('hashchange', go)
+    return () => removeEventListener('hashchange', go)
+  }, [])
+
   const [tier, setTier] = useState<Tier | null>(null)
   // phone bar appears only once the hero buttons have scrolled away
   const [showBar, setShowBar] = useState(false)
   useEffect(() => {
     const hero = document.getElementById('hero-cta')
-    if (!hero) return
+    if (!hero) { setShowBar(true); return }
     const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting && e.boundingClientRect.top < 0))
     io.observe(hero)
     return () => io.disconnect()
-  }, [])
+  }, [onPackages])
 
   return (
     <L.Provider value={{ lang, c, setLang }}>
       <div className="pb-20 md:pb-0">
         <Header />
         <main>
-          <Hero />
-          <Morning />
-          <Route />
-          <Safety />
-          <Mentor />
-          <Pricing onSelect={setTier} />
-          <Faq />
+          {onPackages ? (
+            <>
+              <section className="bg-haze">
+                <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6">
+                  <a href="#top" className="inline-block py-2 font-semibold underline-offset-4 hover:underline">{c.pkgPage.back}</a>
+                  <h1 className="wide mt-4 text-4xl font-extrabold sm:text-6xl">{c.pkgPage.h1}</h1>
+                  <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.pkgPage.sub}</p>
+                </div>
+              </section>
+              <Pricing onSelect={setTier} />
+              <Faq />
+            </>
+          ) : (
+            <>
+              <Hero />
+              <Morning />
+              <Route />
+              <Safety />
+              <Mentor />
+              <PackagesTeaser />
+              <Faq />
+            </>
+          )}
           <Close />
         </main>
         <Footer />
