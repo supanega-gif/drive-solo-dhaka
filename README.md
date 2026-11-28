@@ -15,7 +15,7 @@ npm run lint
 ```
 
 Pushing to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
-If a deploy fails with "No artifacts named github-pages", start a fresh run: `gh workflow run deploy.yml`.
+The workflow builds first, then deploys in a second job.
 
 ## Where things are
 
