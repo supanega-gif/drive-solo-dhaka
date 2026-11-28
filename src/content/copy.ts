@@ -25,7 +25,7 @@ const en = {
   heroPhoto: 'Photo coming',
   hero: {
     h1: 'Own a car in Dhaka, yet still rely on a driver?',
-    sub: 'Learn in your own car with Ahnaf Akbar. 1-on-1, from your gate, at a time that suits you. We recommend 5–7 AM, when the roads are nearly empty.',
+    sub: 'Learn to drive in your own car, at your own time.',
     cta: 'Book a diagnostic drive',
     second: 'See the packages',
   },
@@ -121,7 +121,7 @@ const bn: typeof en = {
   heroPhoto: 'ছবি আসছে',
   hero: {
     h1: 'ঢাকায় নিজের গাড়ি আছে, তবুও ড্রাইভারের উপর নির্ভর করছেন?',
-    sub: 'আহনাফ আকবরের সাথে নিজের গাড়িতে শিখুন। একান্তে, আপনার গেট থেকে, আপনার সুবিধামতো সময়ে। আমরা ভোর ৫–৭টা সুপারিশ করি, তখন রাস্তা প্রায় ফাঁকা থাকে।',
+    sub: 'নিজের গাড়িতে, নিজের সময়ে ড্রাইভিং শিখুন।',
     cta: 'ডায়াগনস্টিক ড্রাইভ বুক করুন',
     second: 'প্যাকেজগুলো দেখুন',
   },
