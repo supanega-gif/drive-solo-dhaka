@@ -25,15 +25,12 @@ const en = {
   map: {
     g2: 'Gulshan 2', g1: 'Gulshan 1', banani: 'Banani', gAve: 'Gulshan Ave', kAve: 'Kemal Ataturk Ave', gate: 'Your gate', lake: 'Lake',
     heroLabel: 'Schematic map of Gulshan and Banani with a first-lesson route around quiet residential roads near your gate',
-    caption: 'Lesson 1, drawn on a schematic of Gulshan. Not to scale.',
   },
-  morning: { label: 'A typical morning', marks: ['Lesson starts at your gate', 'Your driver arrives', 'You are at the office'], times: ['6:00', '8:00', '9:00'] },
   hero: {
     h1: 'Own a car in Dhaka, yet still rely on a driver?',
-    sub: 'Private, 1-on-1 driving lessons with Ahnaf Akbar, from your doorstep, in your own car, before Dhaka traffic wakes up.',
+    sub: 'Learn in your own car with Ahnaf Akbar. 1-on-1, from your gate, 6–8 AM.',
     cta: 'Book a diagnostic drive',
     second: 'See the packages',
-    note: `One hour at your gate. Fully credited toward Core or VIP if you continue within ${d} days.`,
   },
   compare: {
     title: 'Why lessons in your own car beat a driving school',
@@ -128,15 +125,12 @@ const bn: typeof en = {
   map: {
     g2: 'গুলশান ২', g1: 'গুলশান ১', banani: 'বনানী', gAve: 'গুলশান এভিনিউ', kAve: 'কামাল আতাতুর্ক এভিনিউ', gate: 'আপনার গেট', lake: 'লেক',
     heroLabel: 'গুলশান ও বনানীর নকশা মানচিত্র, আপনার গেটের কাছে শান্ত আবাসিক রাস্তায় প্রথম ক্লাসের রুট',
-    caption: 'প্রথম ক্লাস, গুলশানের নকশা মানচিত্রে আঁকা। মাপমতো নয়।',
   },
-  morning: { label: 'একটি সাধারণ সকাল', marks: ['আপনার গেট থেকে ক্লাস শুরু', 'ড্রাইভার আসেন', 'আপনি অফিসে'], times: ['৬:০০', '৮:০০', '৯:০০'] },
   hero: {
     h1: 'ঢাকায় নিজের গাড়ি আছে, তবুও ড্রাইভারের উপর নির্ভর করছেন?',
-    sub: 'আহনাফ আকবরের সাথে ব্যক্তিগত, একান্ত ড্রাইভিং ক্লাস: আপনার বাসার গেট থেকে, আপনার নিজের গাড়িতে, ঢাকার ট্রাফিক শুরু হওয়ার আগেই।',
+    sub: 'আহনাফ আকবরের সাথে নিজের গাড়িতে শিখুন। একান্তে, আপনার গেট থেকে, সকাল ৬–৮টা।',
     cta: 'ডায়াগনস্টিক ড্রাইভ বুক করুন',
     second: 'প্যাকেজগুলো দেখুন',
-    note: `আপনার গেটে এক ঘণ্টা। ${num('bn', d)} দিনের মধ্যে Core বা VIP নিলে পুরো টাকা সেখানে যোগ হবে।`,
   },
   compare: {
     title: 'ড্রাইভিং স্কুলের চেয়ে নিজের গাড়িতে শেখা কেন ভালো',

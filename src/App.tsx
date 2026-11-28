@@ -74,37 +74,6 @@ function RouteMap({ phase, animate = false, label }: { phase: 1 | 2 | 3; animate
   )
 }
 
-/* ---------- the morning as a time rule ---------- */
-
-function TimeRule() {
-  const mo = useL().c.morning
-  const pos = (h: number) => ((h - 5.5) / 3.5) * 100 // 5:30 to 9:00 across the bar
-  const hours = [6, 8, 9]
-  return (
-    <figure className="mt-10" aria-label={mo.label}>
-      <div className="relative h-3 rounded-full bg-paper/70">
-        <div className="absolute inset-y-0 rounded-full bg-route" style={{ left: `${pos(6)}%`, width: `${pos(8) - pos(6)}%` }} />
-      </div>
-      <div aria-hidden className="relative h-2">
-        {hours.map((h) => <span key={h} className="absolute top-0 h-2 w-0.5 bg-ink" style={{ left: `${pos(h)}%` }} />)}
-      </div>
-      {/* 6:00 starts at its tick; 8:00 and 9:00 end at theirs, so the labels never collide */}
-      <ol className="relative mt-2 h-14 text-sm">
-        {hours.map((h, i) => (
-          <li
-            key={h}
-            className={h === 6 ? 'absolute w-24 sm:w-40' : 'absolute w-24 text-right sm:w-36'}
-            style={h === 6 ? { left: `${pos(h)}%` } : { right: `${100 - pos(h)}%` }}
-          >
-            <span className="block font-bold">{mo.times[i]}</span>
-            <span className="block leading-snug text-ink-soft">{mo.marks[i]}</span>
-          </li>
-        ))}
-      </ol>
-    </figure>
-  )
-}
-
 /* ---------- logo: the O is a steering wheel ---------- */
 
 function Logo({ light = false }: { light?: boolean }) {
@@ -201,18 +170,15 @@ function Hero() {
         <div>
           <h1 className="wide text-[2.4rem] leading-[1.08] font-extrabold sm:text-6xl lg:text-[4.1rem]">{c.hero.h1}</h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{c.hero.sub}</p>
-          <TimeRule />
-          <div id="hero-cta" className="mt-2 flex flex-col gap-3 sm:flex-row">
+          <div id="hero-cta" className="mt-10 flex flex-col gap-3 sm:flex-row">
             <WaLink msg={c.wa.diagnostic(tk(lang, diag.price))} className={btnPrimary}>
               <MessageCircle className="size-5 shrink-0" aria-hidden /> {c.hero.cta} · {tk(lang, diag.price)}
             </WaLink>
             <a href="#/packages" className={btnQuiet}>{c.hero.second}</a>
           </div>
-          <p className="mt-3 text-sm text-ink-soft">{c.hero.note}</p>
         </div>
         <div className="rounded-xl bg-paper/60 p-3 sm:p-5">
           <RouteMap phase={1} animate label={c.map.heroLabel} />
-          <p className="mt-2 text-xs text-ink-soft">{c.map.caption}</p>
         </div>
       </div>
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-10 bg-dawn" />
