@@ -10,7 +10,7 @@ export function Safety() {
           <figure className="flex flex-col gap-3 rounded-lg border-2 border-ink p-4 sm:aspect-[1.586] lg:aspect-auto">
             <p className="wide text-lg leading-tight font-bold">{s.licence}</p>
             <figcaption className="text-ink-soft">{s.licenceNote}</figcaption>
-            <a href="#/terms" className="mt-auto font-semibold underline decoration-2 underline-offset-4">{s.termsLink} →</a>
+            <a href="#/safety" className="mt-auto font-semibold underline decoration-2 underline-offset-4">{s.termsLink} →</a>
           </figure>
           <figure className="flex min-h-44 flex-col justify-between rounded-lg bg-ink p-4 text-paper sm:aspect-[1.586] lg:aspect-auto">
             <p className="flex items-center gap-1.5 text-xs font-semibold"><span aria-hidden className="size-2 rounded-full bg-route" />{s.rec}</p>

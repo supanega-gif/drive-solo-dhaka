@@ -4,15 +4,15 @@ import { useLang } from '../i18n'
 import { Logo } from './Logo'
 import { WaLink } from './ui'
 
-// Menu links, in the same order as `nav` in copy.ts. '#/packages' is the separate packages page.
-const links = ['#why', '#safety', '#/packages', '#faq']
+// Menu links, in the same order as `nav` in copy.ts. '#/...' links are separate pages.
+const links = ['#why', '#/safety', '#/packages', '#faq']
 const underline = 'underline decoration-ink decoration-[3px]'
 
 export function Header() {
   const { lang, c, setLang } = useLang()
   const [open, setOpen] = useState(false)
   const [inView, setInView] = useState('') // home-page section currently on screen
-  const active = location.hash === '#/packages' ? '#/packages' : inView
+  const active = location.hash.startsWith('#/') ? location.hash : inView
 
   useEffect(() => {
     const io = new IntersectionObserver((entries) => {

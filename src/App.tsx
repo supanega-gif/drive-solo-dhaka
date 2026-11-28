@@ -17,9 +17,9 @@ function savedLang(): Lang {
   try { return localStorage.getItem('lang') === 'bn' ? 'bn' : 'en' } catch { return 'en' }
 }
 
-// Several pages on one static site (GitHub Pages has no server routing): '#/packages' and '#/terms' are pages,
+// Several pages on one static site (GitHub Pages has no server routing): '#/packages' and '#/safety' are pages,
 // any other hash is the home page, scrolled to that section.
-const pages = { '#/packages': 'packages', '#/terms': 'terms' } as const
+const pages = { '#/packages': 'packages', '#/safety': 'terms' } as const
 const currentPage = (): 'home' | 'packages' | 'terms' => pages[location.hash as keyof typeof pages] ?? 'home'
 
 export default function App() {
