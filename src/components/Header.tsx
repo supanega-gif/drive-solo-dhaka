@@ -8,7 +8,7 @@ import { WaLink } from './ui'
 const links = ['#why', '#/safety', '#/packages', '#faq']
 const underline = 'underline decoration-ink decoration-[3px]'
 
-export function Header() {
+export function Header({ page }: { page: string }) {
   const { lang, c, setLang } = useLang()
   const [open, setOpen] = useState(false)
   const [inView, setInView] = useState('') // home-page section currently on screen
@@ -23,7 +23,7 @@ export function Header() {
       if (el) io.observe(el)
     }
     return () => io.disconnect()
-  }, [])
+  }, [page])
 
   const navLink = (href: string, i: number, className: string) => (
     <a

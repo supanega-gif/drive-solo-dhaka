@@ -8,7 +8,7 @@ export function TermsPage() {
     <>
       <section className="bg-haze">
         <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6">
-          <a href="#top" className="inline-block py-2 font-semibold underline-offset-4 hover:underline">{c.pkgPage.back}</a>
+          <a href="#top" className="inline-block py-2.5 font-semibold underline-offset-4 hover:underline">{c.pkgPage.back}</a>
           <h1 className="wide mt-4 text-4xl font-extrabold sm:text-6xl">{t.h1}</h1>
           <p className="mt-4 max-w-2xl text-lg text-ink-soft">{t.sub}</p>
         </div>

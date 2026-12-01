@@ -1,6 +1,6 @@
 # Handoff: OwnWheel website
 
-_Last updated: 2026-12-01_
+_Last updated: 2026-12-02_
 
 ## The goal
 
@@ -49,6 +49,10 @@ Repo: github.com/supanega-gif/drive-solo-dhaka, on the `main` branch (also at `/
 
 ## What changed (most recent first)
 
+**2026-12-02, Playwright check (320, 375 and 1280 px, English and Bangla, all pages):** fixed the brown, hard-to-read Core card on the home page; shared links like `/#faq` now land on their section; the menu highlight works after visiting another page; Bangla headings have room for vowel signs; phone links are at least 44px tall; link-preview text no longer says 6–8 AM; the logo is named "OwnWheel" for screen readers.
+
+Earlier:
+
 1. "Safety" in the menu now opens its own page with the full terms.
 2. **Packages simplified:** plain names (Trial / Core / VIP), lesson counts and concrete features. "Diagnostic drive" is now "Trial lesson" everywhere.
 3. **Every BRTA professional licence claim removed**, because the owner doesn't hold one yet. Trust now comes from the NID and the signed agreement.
@@ -67,6 +71,7 @@ Repo: github.com/supanega-gif/drive-solo-dhaka, on the `main` branch (also at `/
 - **Deploys failed three times in a row** with "No artifacts named github-pages". Uploading and deploying in the same job was racing. Fixed by moving to GitHub's standard separate build and deploy jobs.
 - **Google Photos can't be reached:** there's no Google Photos connector, only Google Drive. Photos need to be downloaded into `photos/` or put in a Drive folder.
 - **Graphify wasn't installed:** it maps large codebases to save tokens, which doesn't help a site of about 1,000 lines.
+- **Playwright MCP needs Google Chrome**, which is not installed. Its bundled Chromium works through a plain Playwright script, or by adding `--browser chromium` / `--executable-path` to the MCP arguments.
 - **Chrome extension quirks:** screenshots of the github.io site were blocked by Chrome's site permissions, and tab IDs sometimes changed between calls.
 
 ## Next step
@@ -75,7 +80,7 @@ Repo: github.com/supanega-gif/drive-solo-dhaka, on the `main` branch (also at `/
    - the hero: set `heroPhoto` in `site.ts`; it's shown 5:4 and cropped
    - the mentor: set `mentorPhoto`; it's shown 4:5
    Show the owner the pick before publishing.
-2. **Visual check with Playwright** (installed and connected; needs a Claude Code restart to load): check every page at phone width in English and Bangla.
+2. **Clear up contradictions (owner decides):** the Safety section says every session is recorded, but the terms page says lessons "may be" recorded. `DESIGN.md` still mentions 6–8 AM, and `.impeccable/surfaces/src-app-tsx.md` still lists a BRTA licence as proof; ignore both lines.
 3. **Wording:** use the owner's real WhatsApp messages and the `copywriting` / `copy-editing` skills to make the text sound like Ahnaf. Get a native speaker to proofread the Bangla.
 4. **Fix the owner's agreement document (Google Doc):**
    - Section 3 still says "6:00–8:00 AM"; change it to flexible times.

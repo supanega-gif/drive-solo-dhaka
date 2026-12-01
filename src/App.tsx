@@ -22,6 +22,9 @@ function savedLang(): Lang {
 const pages = { '#/packages': 'packages', '#/safety': 'terms' } as const
 const currentPage = (): 'home' | 'packages' | 'terms' => pages[location.hash as keyof typeof pages] ?? 'home'
 
+// getElementById, not querySelector: hashes like Facebook's '#_=_' are not valid selectors
+const scrollToSection = () => document.getElementById(location.hash.slice(1) || 'top')?.scrollIntoView()
+
 export default function App() {
   const [lang, setLangState] = useState<Lang>(savedLang)
   const setLang = (l: Lang) => {
@@ -30,12 +33,17 @@ export default function App() {
   }
   useEffect(() => { document.documentElement.lang = lang }, [lang])
 
+  // a shared link such as '.../#faq' must land on its section
+  useEffect(() => {
+    if (location.hash && currentPage() === 'home') scrollToSection()
+  }, [])
+
   const [page, setPage] = useState(currentPage)
   useEffect(() => {
     const onHashChange = () => {
       setPage(currentPage())
       if (currentPage() !== 'home') scrollTo(0, 0)
-      else requestAnimationFrame(() => document.querySelector(location.hash || '#top')?.scrollIntoView())
+      else requestAnimationFrame(scrollToSection)
     }
     addEventListener('hashchange', onHashChange)
     return () => removeEventListener('hashchange', onHashChange)
@@ -46,7 +54,7 @@ export default function App() {
   return (
     <LangContext.Provider value={{ lang, c: copy[lang], setLang }}>
       <div className="pb-20 md:pb-0">
-        <Header />
+        <Header page={page} />
         <main>
           {page === 'packages' && <PackagesPage onBook={setBooking} />}
           {page === 'terms' && <TermsPage />}
