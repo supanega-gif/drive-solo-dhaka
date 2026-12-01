@@ -113,7 +113,7 @@ const en = {
     items: [
       ['We agree a time', 'Tell me your area, your car and the time that suits you, on WhatsApp.'],
       ['I come to your gate', 'You see my NID before we start.'],
-      ['We sign and you pay', 'We both sign the one-page safety agreement, and you pay for the trial lesson.'],
+      ['We sign and you pay', 'We both sign the safety agreement, and you pay for the trial lesson.'],
       ['You drive', 'After 60 minutes in your own car, I tell you what to work on. Then you decide about a package.'],
     ],
   },
@@ -126,7 +126,7 @@ const en = {
       ['Before the first lesson', [
         "Have a valid BRTA learner's permit or driving licence for public roads. Without one, lessons stay inside private or gated lanes until your permit arrives.",
         'Your car must be roadworthy, with valid registration, tax token, fitness certificate and insurance, and enough fuel for the lesson.',
-        'We both sign a one-page agreement, and you see my NID.',
+        'We both sign the agreement, and you see my NID.',
       ]],
       ['During lessons', [
         'Beginners start on quiet residential roads at low-traffic hours, before moving to main roads and parking.',
@@ -258,7 +258,7 @@ const bn: typeof en = {
     items: [
       ['সময় ঠিক করি', 'আপনার এলাকা, গাড়ি আর সুবিধামতো সময় WhatsApp-এ জানান।'],
       ['আপনার গেটে আসি', 'শুরুর আগে আপনি আমার NID দেখেন।'],
-      ['স্বাক্ষর ও পেমেন্ট', 'আমরা দুজনে এক পাতার নিরাপত্তা চুক্তিতে স্বাক্ষর করি, আর আপনি ট্রায়াল ক্লাসের ফি দেন।'],
+      ['স্বাক্ষর ও পেমেন্ট', 'আমরা দুজনে নিরাপত্তা চুক্তিতে স্বাক্ষর করি, আর আপনি ট্রায়াল ক্লাসের ফি দেন।'],
       ['আপনি চালান', 'নিজের গাড়িতে ৬০ মিনিট চালানোর পর কোথায় উন্নতি দরকার তা বলে দিই। তারপর প্যাকেজ নেবেন কি না, সিদ্ধান্ত আপনার।'],
     ],
   },
@@ -271,7 +271,7 @@ const bn: typeof en = {
       ['প্রথম ক্লাসের আগে', [
         'পাবলিক রাস্তায় চালাতে বৈধ BRTA লার্নার পারমিট বা ড্রাইভিং লাইসেন্স থাকতে হবে। না থাকলে পারমিট আসা পর্যন্ত ক্লাস ব্যক্তিগত বা গেটওয়ালা গলিতেই হবে।',
         'আপনার গাড়ি চলার উপযোগী হতে হবে: বৈধ রেজিস্ট্রেশন, ট্যাক্স টোকেন, ফিটনেস সার্টিফিকেট ও ইন্স্যুরেন্স, আর ক্লাসের জন্য যথেষ্ট জ্বালানি।',
-        'আমরা দুজনে এক পাতার চুক্তিতে স্বাক্ষর করি, এবং আপনি আমার NID দেখেন।',
+        'আমরা দুজনে চুক্তিতে স্বাক্ষর করি, এবং আপনি আমার NID দেখেন।',
       ]],
       ['ক্লাস চলাকালীন', [
         'নতুনরা কম ট্রাফিকের সময়ে শান্ত আবাসিক রাস্তায় শুরু করেন, তারপর মেইন রোড ও পার্কিংয়ে যান।',
