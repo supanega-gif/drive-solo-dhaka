@@ -26,7 +26,7 @@ Repo: github.com/supanega-gif/drive-solo-dhaka, on the `main` branch (also at `/
 - **Deploys:** every push to `main` deploys automatically and succeeds.
 
 **Still placeholders, waiting on the owner:**
-- the hero photo (temporary illustration `public/hero-illustration.svg`; replace via `heroPhoto` in `site.ts`)
+- the hero photo (temporary illustration `public/hero-road.svg`; replace via `heroPhoto` in `site.ts`)
 - the mentor photo and client video
 - testimonials (only add real ones)
 
