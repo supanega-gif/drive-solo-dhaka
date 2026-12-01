@@ -20,7 +20,8 @@ Lessons happen in your own car, from your own gate, on your own streets, at a ti
 - Booking happens on WhatsApp (wa.me/8801922603331) with a pre-filled message. There is no backend.
 - A one-page signed safety and liability agreement precedes Session 1. Payment by cash, bKash or bank transfer, upfront or 50/50.
 - Teaching areas (owner, 2026-12-02): Gulshan, Banani, Mohakhali, Dhaka Cantonment, Dhanmondi only.
-- No refunds; days may be extended after the reason is verified. Lessons go ahead in rain. Women can book; family may join some lessons, not all.
+- No refunds, except unused lessons if the mentor cannot finish them; days may be extended after the reason is verified. Lessons go ahead in rain; flooded roads or storms are rescheduled free. Family may join some lessons, not all.
+- Women can book: family member always welcome at the first lesson, full daylight times, live location sharing, NID on WhatsApp beforehand. Inside recording includes sound.
 - Reschedule with 10 hours' notice. Packages are valid for 45 days.
 
 ## Capabilities and Constraints

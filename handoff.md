@@ -51,7 +51,7 @@ Repo: github.com/supanega-gif/drive-solo-dhaka, on the `main` branch (also at `/
 
 **2026-12-02, Playwright check (320, 375 and 1280 px, English and Bangla, all pages):** fixed the brown, hard-to-read Core card on the home page; shared links like `/#faq` now land on their section; the menu highlight works after visiting another page; Bangla headings have room for vowel signs; phone links are at least 44px tall; link-preview text no longer says 6–8 AM; the logo is named "OwnWheel" for screen readers.
 
-**2026-12-02, copy and flow:** recording wording matches the agreement (road camera always; inside video/sound allowed); driving-school claims softened; FAQ on damage and on the trial; Baridhara removed; repeated packages intro removed; sticky bar hides at the closing buttons; new "What happens after you message" section. Owner then answered: no refunds, rain goes ahead, some ride-alongs, women welcome, inside recording, and five teaching areas (see PRODUCT.md). Agreement still needs: the new areas, no-refund and extension rule, rain, ride-alongs.
+**2026-12-02, copy and flow:** recording wording matches the agreement (road camera always; inside video/sound allowed); driving-school claims softened; FAQ on damage and on the trial; Baridhara removed; repeated packages intro removed; sticky bar hides at the closing buttons; new "What happens after you message" section. Owner then answered: no refunds, rain goes ahead, some ride-alongs, women welcome, inside recording, and five teaching areas (see PRODUCT.md). Updated agreement written 2026-12-02: `/storage/OwnWheel/OwnWheel-Agreement.docx` (owner to copy into the Google Doc; get a lawyer to check it).
 
 Earlier:
 
@@ -84,9 +84,7 @@ Earlier:
    Show the owner the pick before publishing.
 2. **Clear up contradictions (owner decides):** `DESIGN.md` still mentions 6–8 AM, and `.impeccable/surfaces/src-app-tsx.md` still lists a BRTA licence as proof; ignore both lines.
 3. **Wording:** use the owner's real WhatsApp messages and the `copywriting` / `copy-editing` skills to make the text sound like Ahnaf. Get a native speaker to proofread the Bangla.
-4. **Fix the owner's agreement document (Google Doc):**
-   - Section 3 still says "6:00–8:00 AM"; change it to flexible times.
-   - Put only the NID in the "NID / Driving License" line.
+4. **Agreement:** owner replaces the Google Doc with the new file and fills in the NID number.
 5. **Later:**
    - buy a domain (e.g. ownwheel.com.bd)
    - make a 1200×630 link-preview image
