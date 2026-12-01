@@ -4,7 +4,7 @@ _Last updated: 2026-12-02_
 
 ## The goal
 
-A website for **OwnWheel**: private 1-on-1 driving lessons taught by **Ahnaf Akbar**, in the client's own car, starting at their gate in Gulshan and Banani, Dhaka.
+A website for **OwnWheel**: private 1-on-1 driving lessons taught by **Ahnaf Akbar**, in the client's own car, starting at their gate in Gulshan, Banani, Mohakhali, Dhaka Cantonment or Dhanmondi.
 
 - **Who it's for:** Bangladeshi office-goers who own a car but rely on a driver.
 - **Selling point:** convenient timing. Clients pick the lesson time, and 5–7 AM is recommended because the roads are nearly empty.
@@ -51,7 +51,7 @@ Repo: github.com/supanega-gif/drive-solo-dhaka, on the `main` branch (also at `/
 
 **2026-12-02, Playwright check (320, 375 and 1280 px, English and Bangla, all pages):** fixed the brown, hard-to-read Core card on the home page; shared links like `/#faq` now land on their section; the menu highlight works after visiting another page; Bangla headings have room for vowel signs; phone links are at least 44px tall; link-preview text no longer says 6–8 AM; the logo is named "OwnWheel" for screen readers.
 
-**2026-12-02, copy and flow:** recording wording matches the agreement (road camera always; inside video/sound allowed); driving-school claims softened; FAQ on damage and on the trial; Baridhara removed (agreement says Gulshan / Banani); repeated packages intro removed; sticky bar hides at the closing buttons; new "What happens after you message" section. FAQ answers still needed from the owner: refunds, rain, ride-alongs, women clients.
+**2026-12-02, copy and flow:** recording wording matches the agreement (road camera always; inside video/sound allowed); driving-school claims softened; FAQ on damage and on the trial; Baridhara removed; repeated packages intro removed; sticky bar hides at the closing buttons; new "What happens after you message" section. Owner then answered: no refunds, rain goes ahead, some ride-alongs, women welcome, inside recording, and five teaching areas (see PRODUCT.md). Agreement still needs: the new areas, no-refund and extension rule, rain, ride-alongs.
 
 Earlier:
 

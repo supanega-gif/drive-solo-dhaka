@@ -1,6 +1,6 @@
 # OwnWheel website
 
-Landing page for OwnWheel: private 1-on-1 driving lessons in the client's own car, Gulshan and Banani, Dhaka.
+Landing page for OwnWheel: private 1-on-1 driving lessons in the client's own car, Dhaka (Gulshan, Banani, Mohakhali, Dhaka Cantonment, Dhanmondi).
 Bookings happen on WhatsApp; there is no backend.
 
 Live: https://supanega-gif.github.io/drive-solo-dhaka/
