@@ -10,7 +10,7 @@ export const site = {
   creditDays: 7, // the diagnostic fee is credited if the client buys a package within this many days
 
   // Leave empty until real ones exist: the page shows a placeholder box instead.
-  heroPhoto: '', // file name of the hero photo in /public (shown 5:4, cropped to fit)
+  heroPhoto: 'hero-illustration.svg', // file name of the hero photo in /public (shown 5:4, cropped to fit)
   mentorPhoto: '', // file name of a photo in /public, e.g. 'mentor.jpg'
   videoUrl: '', // link to a client video
   testimonials: [] as { quote: string; name: string; detail?: string }[], // real quotes only, never invented
