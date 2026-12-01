@@ -21,7 +21,7 @@ Lessons happen in your own car, from your own gate, on your own streets, at a ti
 - A signed two-page safety and liability agreement precedes Session 1. Payment by cash, bKash or bank transfer, upfront or 50/50.
 - Teaching areas (owner, 2026-12-02): Gulshan, Banani, Mohakhali, Dhaka Cantonment, Dhanmondi only.
 - No refunds, except unused lessons if the mentor cannot finish them; days may be extended after the reason is verified. Lessons go ahead in rain; flooded roads or storms are rescheduled free. Family may join some lessons, not all.
-- Women can book: family member always welcome at the first lesson, full daylight times, live location sharing, NID on WhatsApp beforehand. Inside recording includes sound.
+- Women can book: family member always welcome at the first lesson, full daylight times, live location sharing, NID and driving licence on WhatsApp beforehand. Inside recording includes sound.
 - Reschedule with 10 hours' notice. Packages are valid for 45 days.
 
 ## Capabilities and Constraints
@@ -34,7 +34,7 @@ Lessons happen in your own car, from your own gate, on your own streets, at a ti
 None binding yet. The earlier dark/amber/Plus Jakarta Sans look was released by the owner for a full redesign.
 
 ## Evidence on Hand
-- True and may be stated: NID shown to clients (NO professional licence yet: never claim one); 4+ car owners mentored; every session recorded on a road camera, and inside the car for the safety of both.
+- True and may be stated: NID and ordinary driving licence shown to clients (NO professional licence yet: never claim one); 4+ car owners mentored; every session recorded on a road camera, and inside the car for the safety of both.
 - NOT true; must not appear: any monthly slot limit or scarcity claim ("only 4 slots").
 - Unverified; keep out of headlines: "BRTA e-Learner Permit in 10 minutes".
 - Coming from the owner: real photos (the mentor, a client car, Gulshan/Banani streets at dawn). Until they arrive, use marked slots; never stock or AI-generated people.

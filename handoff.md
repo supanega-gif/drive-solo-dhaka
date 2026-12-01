@@ -57,7 +57,7 @@ Earlier:
 
 1. "Safety" in the menu now opens its own page with the full terms.
 2. **Packages simplified:** plain names (Trial / Core / VIP), lesson counts and concrete features. "Diagnostic drive" is now "Trial lesson" everywhere.
-3. **Every BRTA professional licence claim removed**, because the owner doesn't hold one yet. Trust now comes from the NID and the signed agreement.
+3. **Every BRTA professional licence claim removed**, because the owner doesn't hold one yet. Trust now comes from the NID, the ordinary driving licence (added 2026-12-02) and the signed agreement.
 4. Added the safety and liability page, summarised from the owner's agreement (a Google Doc).
 5. **Lesson time:** "6–8 AM" replaced with "any time you choose, 5–7 AM recommended" throughout.
 6. The hero map was replaced with a photo placeholder, and the line under the title was cut to one: "Learn to drive in your own car, at your own time."
@@ -84,7 +84,7 @@ Earlier:
    Show the owner the pick before publishing.
 2. **Clear up contradictions (owner decides):** `DESIGN.md` still mentions 6–8 AM, and `.impeccable/surfaces/src-app-tsx.md` still lists a BRTA licence as proof; ignore both lines.
 3. **Wording:** use the owner's real WhatsApp messages and the `copywriting` / `copy-editing` skills to make the text sound like Ahnaf. Get a native speaker to proofread the Bangla.
-4. **Agreement:** owner replaces the Google Doc with the new file and fills in the NID number.
+4. **Agreement:** owner replaces the Google Doc with the new file and fills in the NID and driving licence numbers.
 5. **Later:**
    - buy a domain (e.g. ownwheel.com.bd)
    - make a 1200×630 link-preview image

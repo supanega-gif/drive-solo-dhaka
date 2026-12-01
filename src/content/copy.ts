@@ -49,7 +49,7 @@ const en = {
     recTitle: 'Every session on the road camera',
     recPlace: 'Gulshan Avenue',
     items: [
-      ['ID shown first', 'You see my national ID (NID) before the first lesson.'],
+      ['ID and licence shown first', 'You see my national ID (NID) and driving licence before the first lesson.'],
       ['Quiet roads before main roads', 'Beginners start between 5 and 7 AM, when the lanes are nearly empty, and stay off main roads until car control is solid.'],
       ['Recorded for both of us', 'Every session is recorded on a road camera, and I also record inside the car, for the safety of both of us. You get short review clips privately, to improve faster.'],
       ['Private by default', 'You pick the time, so lessons can happen before your driver arrives. Footage is never shared publicly without your written consent.'],
@@ -88,7 +88,7 @@ const en = {
       ['Do I have to buy a package after the trial?', `No. If you book Core or VIP within ${d} days, the trial fee is taken off the price.`],
       ['Can I get a refund?', 'No, payments are not refunded, except that if I cannot finish your lessons, I refund the unused ones. If something happens to you or to me, your days may be extended once the reason is verified.'],
       ['What if it rains?', 'Lessons go ahead in the rain. If roads are flooded or there is a storm, we move the lesson free of charge.'],
-      ['Can women book?', 'Yes. A family member is always welcome at your first lesson, you can choose a full daylight time, you can share your live location with family during lessons, and I can show you my NID on WhatsApp before the day.'],
+      ['Can women book?', 'Yes. A family member is always welcome at your first lesson, you can choose a full daylight time, you can share your live location with family during lessons, and I can show you my NID and driving licence on WhatsApp before the day.'],
       ['Can family ride along?', 'A family member can join some lessons, but not every one. Women can always bring one to the first lesson.'],
       ['Can I pay in instalments?', 'Yes. Multi-hour packages can be paid in full, or 50% when you sign before Session 1 and 50% before Session 4, by cash, bKash or bank transfer.'],
     ],
@@ -112,7 +112,7 @@ const en = {
     n: (i: number) => num('en', i),
     items: [
       ['We agree a time', 'Tell me your area, your car and the time that suits you, on WhatsApp.'],
-      ['I come to your gate', 'You see my NID before we start.'],
+      ['I come to your gate', 'You see my NID and driving licence before we start.'],
       ['We sign and you pay', 'We both sign the safety agreement, and you pay for the trial lesson.'],
       ['You drive', 'After 60 minutes in your own car, I tell you what to work on. Then you decide about a package.'],
     ],
@@ -126,7 +126,7 @@ const en = {
       ['Before the first lesson', [
         "Have a valid BRTA learner's permit or driving licence for public roads. Without one, lessons stay inside private or gated lanes until your permit arrives.",
         'Your car must be roadworthy, with valid registration, tax token, fitness certificate and insurance, and enough fuel for the lesson.',
-        'We both sign the agreement, and you see my NID.',
+        'We both sign the agreement, and you see my NID and driving licence.',
       ]],
       ['During lessons', [
         'Beginners start on quiet residential roads at low-traffic hours, before moving to main roads and parking.',
@@ -194,7 +194,7 @@ const bn: typeof en = {
     recTitle: 'প্রতিটি ক্লাস রোড ক্যামেরায় রেকর্ড হয়',
     recPlace: 'গুলশান এভিনিউ',
     items: [
-      ['প্রথমে পরিচয়পত্র', 'প্রথম ক্লাসের আগে আপনি আমার জাতীয় পরিচয়পত্র (NID) দেখতে পাবেন।'],
+      ['প্রথমে পরিচয়পত্র ও লাইসেন্স', 'প্রথম ক্লাসের আগে আপনি আমার জাতীয় পরিচয়পত্র (NID) ও ড্রাইভিং লাইসেন্স দেখতে পাবেন।'],
       ['মেইন রোডের আগে শান্ত রাস্তা', 'নতুনরা ভোর ৫–৭টার মধ্যে শুরু করেন, যখন গলি প্রায় ফাঁকা থাকে, এবং গাড়ির নিয়ন্ত্রণ পাকা না হওয়া পর্যন্ত মেইন রোডে যান না।'],
       ['দুপক্ষের নিরাপত্তায় রেকর্ডিং', 'দুপক্ষের নিরাপত্তার জন্য প্রতিটি ক্লাস রোড ক্যামেরায় রেকর্ড হয়, গাড়ির ভেতরেও রেকর্ড করা হয়। দ্রুত উন্নতির জন্য ছোট রিভিউ ক্লিপ আপনাকে একান্তে পাঠানো হয়।'],
       ['গোপনীয়তা নিশ্চিত', 'সময় আপনি ঠিক করেন, তাই ড্রাইভার আসার আগেই ক্লাস হতে পারে। আপনার লিখিত অনুমতি ছাড়া কোনো ফুটেজ কখনো প্রকাশ করা হয় না।'],
@@ -233,7 +233,7 @@ const bn: typeof en = {
       ['ট্রায়ালের পরে কি প্যাকেজ নিতেই হবে?', `না। ${num('bn', d)} দিনের মধ্যে Core বা VIP নিলে ট্রায়ালের ফি দাম থেকে বাদ যাবে।`],
       ['টাকা কি ফেরত পাওয়া যায়?', 'না, টাকা ফেরত দেওয়া হয় না। তবে আমি আপনার ক্লাস শেষ করতে না পারলে বাকি ক্লাসের টাকা ফেরত দেব। আপনার বা আমার কোনো সমস্যা হলে কারণ যাচাই করে আপনার দিন বাড়ানো হতে পারে।'],
       ['বৃষ্টি হলে?', 'বৃষ্টিতেও ক্লাস চলবে। রাস্তায় পানি জমলে বা ঝড় হলে বিনা খরচে সময় বদলানো হবে।'],
-      ['নারীরা কি শিখতে পারেন?', 'হ্যাঁ। প্রথম ক্লাসে পরিবারের একজন সবসময় সঙ্গে থাকতে পারেন, দিনের আলোয় সময় বেছে নিতে পারেন, ক্লাসের সময় পরিবারকে লাইভ লোকেশন শেয়ার করতে পারেন, আর চাইলে আগেই WhatsApp-এ আমার NID দেখতে পারেন।'],
+      ['নারীরা কি শিখতে পারেন?', 'হ্যাঁ। প্রথম ক্লাসে পরিবারের একজন সবসময় সঙ্গে থাকতে পারেন, দিনের আলোয় সময় বেছে নিতে পারেন, ক্লাসের সময় পরিবারকে লাইভ লোকেশন শেয়ার করতে পারেন, আর চাইলে আগেই WhatsApp-এ আমার NID ও ড্রাইভিং লাইসেন্স দেখতে পারেন।'],
       ['পরিবারের কেউ কি সঙ্গে থাকতে পারেন?', 'পরিবারের একজন কিছু ক্লাসে সঙ্গে থাকতে পারেন, তবে সব ক্লাসে নয়। নারীরা প্রথম ক্লাসে সবসময় একজনকে আনতে পারেন।'],
       ['কিস্তিতে কি টাকা দেওয়া যায়?', 'হ্যাঁ। একাধিক ঘণ্টার প্যাকেজ একবারে, অথবা প্রথম ক্লাসের আগে চুক্তির সময় ৫০% এবং চতুর্থ ক্লাসের আগে ৫০%, নগদ, বিকাশ বা ব্যাংক ট্রান্সফারে দেওয়া যায়।'],
     ],
@@ -257,7 +257,7 @@ const bn: typeof en = {
     n: (i: number) => num('bn', i),
     items: [
       ['সময় ঠিক করি', 'আপনার এলাকা, গাড়ি আর সুবিধামতো সময় WhatsApp-এ জানান।'],
-      ['আপনার গেটে আসি', 'শুরুর আগে আপনি আমার NID দেখেন।'],
+      ['আপনার গেটে আসি', 'শুরুর আগে আপনি আমার NID ও ড্রাইভিং লাইসেন্স দেখেন।'],
       ['স্বাক্ষর ও পেমেন্ট', 'আমরা দুজনে নিরাপত্তা চুক্তিতে স্বাক্ষর করি, আর আপনি ট্রায়াল ক্লাসের ফি দেন।'],
       ['আপনি চালান', 'নিজের গাড়িতে ৬০ মিনিট চালানোর পর কোথায় উন্নতি দরকার তা বলে দিই। তারপর প্যাকেজ নেবেন কি না, সিদ্ধান্ত আপনার।'],
     ],
@@ -271,7 +271,7 @@ const bn: typeof en = {
       ['প্রথম ক্লাসের আগে', [
         'পাবলিক রাস্তায় চালাতে বৈধ BRTA লার্নার পারমিট বা ড্রাইভিং লাইসেন্স থাকতে হবে। না থাকলে পারমিট আসা পর্যন্ত ক্লাস ব্যক্তিগত বা গেটওয়ালা গলিতেই হবে।',
         'আপনার গাড়ি চলার উপযোগী হতে হবে: বৈধ রেজিস্ট্রেশন, ট্যাক্স টোকেন, ফিটনেস সার্টিফিকেট ও ইন্স্যুরেন্স, আর ক্লাসের জন্য যথেষ্ট জ্বালানি।',
-        'আমরা দুজনে চুক্তিতে স্বাক্ষর করি, এবং আপনি আমার NID দেখেন।',
+        'আমরা দুজনে চুক্তিতে স্বাক্ষর করি, এবং আপনি আমার NID ও ড্রাইভিং লাইসেন্স দেখেন।',
       ]],
       ['ক্লাস চলাকালীন', [
         'নতুনরা কম ট্রাফিকের সময়ে শান্ত আবাসিক রাস্তায় শুরু করেন, তারপর মেইন রোড ও পার্কিংয়ে যান।',
