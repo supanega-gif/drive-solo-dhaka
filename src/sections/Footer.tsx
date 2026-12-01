@@ -11,8 +11,8 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm sm:flex-row sm:justify-between sm:px-6">
         <div>
           <Logo light />
-          <p className="mt-1">{c.mentor.name}</p>
-          <p className="mt-1 opacity-80">{c.footer.coverage}</p>
+          <p className="mt-2 max-w-md">{c.footer.bio}</p>
+          <p className="mt-3 opacity-80">{c.footer.coverage}</p>
           <p className="mt-1 opacity-80">{c.footer.sessions}</p>
         </div>
         <div className="sm:text-right">

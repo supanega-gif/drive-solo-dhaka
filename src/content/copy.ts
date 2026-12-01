@@ -58,7 +58,7 @@ const en = {
   mentor: {
     title: 'Who sits beside you',
     name: 'Ahnaf Akbar',
-    bio: '[Bio to add: 2–3 sentences on your driving background and why you teach car owners in Gulshan and Banani.]',
+    bio: "I'm Ahnaf. I've been driving for 7 years without a serious accident. I teach car owners to drive their own car in real Dhaka traffic: calmly, one person at a time, starting on quiet roads. Complete beginner or just out of practice, we go at your pace.",
     photoSlot: 'Photo coming: Ahnaf at the wheel',
     mentored: (n: string) => [`${n} car owners`, ' have already moved from the passenger seat to driving themselves.'] as [string, string],
     videoSlot: 'Video coming: a client’s first solo drive to Gulshan 2',
@@ -99,7 +99,7 @@ const en = {
     cta: 'Book a trial lesson',
     callback: 'Ask for a call back on WhatsApp',
   },
-  footer: { coverage: 'Gulshan, Banani, Mohakhali, Dhaka Cantonment, Dhanmondi', sessions: 'Flexible times, 5–7 AM recommended', terms: 'Safety & liability terms' },
+  footer: { bio: 'One-on-one driving lessons in Dhaka, in your own car and at a time you choose. Taught by Ahnaf Akbar: 7 years of driving, no serious accidents.', coverage: 'Gulshan, Banani, Mohakhali, Dhaka Cantonment, Dhanmondi', sessions: 'Flexible times, 5–7 AM recommended', terms: 'Safety & liability terms' },
   modal: {
     note: 'Lessons run at any time that suits you. 5–7 AM is safest: the roads are nearly empty.',
     area: 'Area', car: 'Car type', time: 'Preferred start time', optional: '(optional)', none: 'No preference', close: 'Close', submit: 'Continue on WhatsApp',
@@ -203,7 +203,7 @@ const bn: typeof en = {
   mentor: {
     title: 'আপনার পাশে কে বসবেন',
     name: 'আহনাফ আকবর',
-    bio: '[পরিচিতি যোগ করুন: আপনার ড্রাইভিং অভিজ্ঞতা আর কেন গুলশান ও বনানীর গাড়ির মালিকদের শেখান, ২–৩ বাক্যে।]',
+    bio: 'আমি আহনাফ। ৭ বছর ধরে কোনো গুরুতর দুর্ঘটনা ছাড়া গাড়ি চালাচ্ছি। ঢাকার আসল ট্রাফিকে গাড়ির মালিকদের নিজের গাড়ি চালানো শেখাই: শান্তভাবে, একবারে একজনকে, শান্ত রাস্তা থেকে শুরু করে। একদম নতুন হোন বা অনেকদিন চালাননি, আপনার গতিতেই এগোব।',
     photoSlot: 'ছবি আসছে: স্টিয়ারিংয়ে আহনাফ',
     mentored: (n: string) => [`${num('bn', n)} জন গাড়ির মালিক`, ' ইতিমধ্যে যাত্রীর আসন থেকে নিজে গাড়ি চালানো শুরু করেছেন।'] as [string, string],
     videoSlot: 'ভিডিও আসছে: একজন ক্লায়েন্টের প্রথম একা গুলশান ২ পর্যন্ত ড্রাইভ',
@@ -244,7 +244,7 @@ const bn: typeof en = {
     cta: 'ট্রায়াল ক্লাস বুক করুন',
     callback: 'WhatsApp-এ কল ব্যাক চান',
   },
-  footer: { coverage: 'গুলশান, বনানী, মহাখালী, ঢাকা ক্যান্টনমেন্ট, ধানমন্ডি', sessions: 'সুবিধামতো সময়, ভোর ৫–৭টা সুপারিশকৃত', terms: 'নিরাপত্তা ও দায়বদ্ধতার শর্তাবলি' },
+  footer: { bio: 'ঢাকায় নিজের গাড়িতে, নিজের পছন্দের সময়ে একান্ত ড্রাইভিং ক্লাস। শেখান আহনাফ আকবর: ৭ বছরের ড্রাইভিং, কোনো গুরুতর দুর্ঘটনা নেই।', coverage: 'গুলশান, বনানী, মহাখালী, ঢাকা ক্যান্টনমেন্ট, ধানমন্ডি', sessions: 'সুবিধামতো সময়, ভোর ৫–৭টা সুপারিশকৃত', terms: 'নিরাপত্তা ও দায়বদ্ধতার শর্তাবলি' },
   modal: {
     note: 'আপনার সুবিধামতো যেকোনো সময়ে ক্লাস হয়। ভোর ৫–৭টা সবচেয়ে নিরাপদ: রাস্তা প্রায় ফাঁকা থাকে।',
     area: 'এলাকা', car: 'গাড়ির ধরন', time: 'পছন্দের শুরুর সময়', optional: '(ঐচ্ছিক)', none: 'কোনো পছন্দ নেই', close: 'বন্ধ করুন', submit: 'WhatsApp-এ এগিয়ে যান',

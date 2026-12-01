@@ -35,6 +35,7 @@ None binding yet. The earlier dark/amber/Plus Jakarta Sans look was released by 
 
 ## Evidence on Hand
 - True and may be stated: NID and ordinary driving licence shown to clients (NO professional licence yet: never claim one); 4+ car owners mentored; every session recorded on a road camera, and inside the car for the safety of both.
+- 7 years of driving without a serious accident (owner, 2026-12-02). Minor incidents happened: never say "accident-free" or "no accidents".
 - NOT true; must not appear: any monthly slot limit or scarcity claim ("only 4 slots").
 - Unverified; keep out of headlines: "BRTA e-Learner Permit in 10 minutes".
 - Coming from the owner: real photos (the mentor, a client car, Gulshan/Banani streets at dawn). Until they arrive, use marked slots; never stock or AI-generated people.
