@@ -1,21 +1,22 @@
 import { site, type Tier } from '../config/site'
 import { num, tk } from '../content/copy'
 import { useLang } from '../i18n'
-import { Section, WaLink, btnPrimary, btnQuiet } from '../components/ui'
+import { WaLink, btnPrimary, btnQuiet } from '../components/ui'
 
 /** Full package list. The diagnostic books straight on WhatsApp; Core and VIP open the booking form. */
 export function Pricing({ onBook }: { onBook: (t: Tier) => void }) {
   const { lang, c } = useLang()
   const p = c.pricing
   return (
-    <Section title={p.title} intro={p.intro}>
+    <section className="bg-paper">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
       <div className="border-t-2 border-ink">
         {site.tiers.map((t) => {
           const pkg = p.tiers[t.id]
           return (
             <div key={t.id} className={`grid gap-4 border-b border-ink/15 py-8 lg:grid-cols-[1.2fr_0.6fr_1.6fr_13rem] lg:items-start lg:gap-8 ${t.popular ? '-mx-4 bg-dawn/40 px-4 sm:-mx-6 sm:px-6' : ''}`}>
               <div>
-                <h3 className="text-xl font-bold">{pkg.name}</h3>
+                <h2 className="text-xl font-bold">{pkg.name}</h2>
                 <p className="mt-1 text-ink-soft">{pkg.tagline}</p>
               </div>
               <p>
@@ -36,8 +37,9 @@ export function Pricing({ onBook }: { onBook: (t: Tier) => void }) {
           )
         })}
       </div>
-      <p className="mt-6 text-ink-soft">{p.payment}</p>
+      <p className="mt-6 text-ink-soft">{p.payment} {p.validity}</p>
       <p className="mt-2 text-ink-soft">{p.topUp(num(lang, site.topUp.hours), tk(lang, site.topUp.price))}</p>
-    </Section>
+      </div>
+    </section>
   )
 }

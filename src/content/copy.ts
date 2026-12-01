@@ -30,13 +30,13 @@ const en = {
     second: 'See the packages',
   },
   compare: {
-    title: 'Why lessons in your own car beat a driving school',
+    title: 'What changes when you learn in your own car',
     school: 'Typical driving school', us: 'Private lessons in your car', schoolPrefix: 'Driving school: ',
     rows: [
-      ['The car', 'Shared, worn manual training cars that feel nothing like yours', 'Your own sedan or SUV from the first minute'],
-      ['The lesson', 'Rushed 20–30 minutes at a distant, crowded centre', 'A full 60 minutes, 1-on-1, starting at your gate'],
-      ['The roads', 'No practice on your route or your basement ramp', 'Gulshan and Banani avenues, roundabouts and your exact parking spot'],
-      ['The time', 'Fixed slots in the middle of the working day', 'Any time you choose. 5–7 AM is best: almost no cars or pedestrians'],
+      ['The car', 'Usually the school’s own training car, often a manual', 'Your own sedan or SUV from the first minute'],
+      ['The lesson', 'Usually starts at the training centre', 'A full 60 minutes, 1-on-1, starting at your gate'],
+      ['The roads', 'Usually set routes, rarely your own streets or basement ramp', 'Gulshan and Banani avenues, roundabouts and your exact parking spot'],
+      ['The time', 'Usually the school’s class times', 'Any time you choose. 5–7 AM is best: almost no cars or pedestrians'],
     ],
   },
   safety: {
@@ -65,9 +65,8 @@ const en = {
     watch: 'Watch: a client’s first solo drive',
   },
   pricing: {
-    title: 'Packages and prices',
-    intro: `Every lesson is 60 minutes, 1-on-1, in your own car, starting at your gate. Use all lessons within ${valid} days.`,
     payment: 'Pay in full, or 50% before lesson 1 and 50% before lesson 4. Cash, bKash or bank transfer.',
+    validity: `Use all package lessons within ${valid} days of the first lesson.`,
     topUp: (h: string, p: string) => `Need more practice after Core or VIP? ${h} extra lessons for ${p}.`,
     tiers: {
       diagnostic: { name: 'Trial Lesson', duration: '1 lesson', tagline: 'Try one lesson before you commit', cta: 'Book trial lesson',
@@ -85,6 +84,8 @@ const en = {
       ["Do I need a BRTA learner's permit first?", "A valid BRTA learner's permit or licence is needed to drive on public roads. Without one yet, we start inside gated private lanes and help you apply for the e-learner permit online."],
       ['Will my driver find out while I am learning?', 'Not unless you tell them. You choose the lesson time, so it can be before your driver starts work.'],
       ['What if I need to reschedule?', `Message on WhatsApp at least ${resched} hours ahead and the session moves within your ${valid}-day window at no charge.`],
+      ['Who pays if my car is damaged?', 'You do, for your own car and for damage to others, unless it is caused by gross negligence on my part. Your car needs active insurance before we start. The full terms are on the Safety page.'],
+      ['Do I have to buy a package after the trial?', `No. If you book Core or VIP within ${d} days, the trial fee is taken off the price.`],
       ['Can I pay in instalments?', 'Yes. Multi-hour packages can be paid in full, or 50% when you sign before Session 1 and 50% before Session 4, by cash, bKash or bank transfer.'],
     ],
   },
@@ -94,16 +95,26 @@ const en = {
     cta: 'Book a trial lesson',
     callback: 'Ask for a call back on WhatsApp',
   },
-  footer: { coverage: 'Gulshan 1 & 2, Banani, Baridhara DOHS', sessions: 'Flexible times, 5–7 AM recommended', terms: 'Safety & liability terms' },
+  footer: { coverage: 'Gulshan 1 & 2, Banani', sessions: 'Flexible times, 5–7 AM recommended', terms: 'Safety & liability terms' },
   modal: {
     note: 'Lessons run at any time that suits you. 5–7 AM is safest: the roads are nearly empty.',
     area: 'Area', car: 'Car type', time: 'Preferred start time', optional: '(optional)', none: 'No preference', close: 'Close', submit: 'Continue on WhatsApp',
-    areas: ['Gulshan 1', 'Gulshan 2', 'Banani', 'Baridhara'],
+    areas: ['Gulshan 1', 'Gulshan 2', 'Banani'],
     cars: ['Automatic sedan', 'Automatic SUV', 'Manual'],
     times: ['5:00 AM', '5:30 AM', '6:00 AM', 'Another time (we will agree on WhatsApp)'],
   },
+  steps: {
+    title: 'What happens after you message',
+    n: (i: number) => num('en', i),
+    items: [
+      ['We agree a time', 'Tell me your area, your car and the time that suits you, on WhatsApp.'],
+      ['I come to your gate', 'You see my NID before we start.'],
+      ['We sign and you pay', 'We both sign the one-page safety agreement, and you pay for the trial lesson.'],
+      ['You drive', 'After 60 minutes in your own car, I tell you what to work on. Then you decide about a package.'],
+    ],
+  },
   teaser: { title: 'Three ways to start', more: 'See full package details' },
-  pkgPage: { h1: 'OwnWheel packages', sub: 'Every lesson is 60 minutes, 1-on-1, in your own car, starting at your gate at a time you choose. 5–7 AM is recommended.', back: '← Back to home' },
+  pkgPage: { h1: 'Packages and prices', sub: 'Every lesson is 60 minutes, 1-on-1, in your own car, starting at your gate at a time you choose. 5–7 AM is recommended.', back: '← Back to home' },
   terms: {
     h1: 'Safety & liability terms',
     sub: 'The key points of the agreement we both sign before your first lesson. Ask on WhatsApp for the full copy.',
@@ -116,7 +127,7 @@ const en = {
       ['During lessons', [
         'Beginners start on quiet residential roads at low-traffic hours, before moving to main roads and parking.',
         'Follow my spoken instructions straight away. In an emergency I may pull the handbrake or help with the steering.',
-        'Lessons may be recorded on camera for safety and review. Footage stays private and is never shared without your written consent.',
+        'Every lesson is recorded on a road camera for safety and review. The agreement also allows video and sound to be recorded inside the car. Footage stays private and is never shared publicly without your written consent.',
       ]],
       ['Who is responsible', [
         'Driving lessons carry some risk, and you are the one driving your car.',
@@ -158,13 +169,13 @@ const bn: typeof en = {
     second: 'প্যাকেজগুলো দেখুন',
   },
   compare: {
-    title: 'ড্রাইভিং স্কুলের চেয়ে নিজের গাড়িতে শেখা কেন ভালো',
+    title: 'নিজের গাড়িতে শিখলে কী বদলায়',
     school: 'সাধারণ ড্রাইভিং স্কুল', us: 'আপনার গাড়িতে ব্যক্তিগত ক্লাস', schoolPrefix: 'ড্রাইভিং স্কুল: ',
     rows: [
-      ['গাড়ি', 'পুরনো, সবার ব্যবহৃত ম্যানুয়াল গাড়ি, যা আপনার গাড়ির মতো নয়', 'প্রথম মিনিট থেকেই আপনার নিজের সেডান বা SUV'],
-      ['ক্লাস', 'দূরের ভিড়ের সেন্টারে তাড়াহুড়োর ২০–৩০ মিনিট', 'পুরো ৬০ মিনিট, একান্তে, আপনার গেট থেকে শুরু'],
-      ['রাস্তা', 'আপনার রুট বা বেসমেন্ট র‍্যাম্পে কোনো অনুশীলন নেই', 'গুলশান ও বনানীর এভিনিউ, গোলচত্বর আর আপনার নিজের পার্কিং স্পট'],
-      ['সময়', 'অফিসের মাঝখানে নির্দিষ্ট সময়', 'আপনার পছন্দের যেকোনো সময়। ভোর ৫–৭টা সবচেয়ে ভালো: রাস্তায় গাড়ি ও পথচারী প্রায় থাকে না'],
+      ['গাড়ি', 'সাধারণত স্কুলের নিজস্ব ট্রেনিং গাড়ি, প্রায়ই ম্যানুয়াল', 'প্রথম মিনিট থেকেই আপনার নিজের সেডান বা SUV'],
+      ['ক্লাস', 'সাধারণত ট্রেনিং সেন্টার থেকে শুরু', 'পুরো ৬০ মিনিট, একান্তে, আপনার গেট থেকে শুরু'],
+      ['রাস্তা', 'সাধারণত নির্ধারিত রুট, আপনার নিজের রাস্তা বা বেসমেন্ট র‍্যাম্পে কমই', 'গুলশান ও বনানীর এভিনিউ, গোলচত্বর আর আপনার নিজের পার্কিং স্পট'],
+      ['সময়', 'সাধারণত স্কুলের ঠিক করা সময়', 'আপনার পছন্দের যেকোনো সময়। ভোর ৫–৭টা সবচেয়ে ভালো: রাস্তায় গাড়ি ও পথচারী প্রায় থাকে না'],
     ],
   },
   safety: {
@@ -193,9 +204,8 @@ const bn: typeof en = {
     watch: 'দেখুন: একজন ক্লায়েন্টের প্রথম একা ড্রাইভ',
   },
   pricing: {
-    title: 'প্যাকেজ ও মূল্য',
-    intro: `প্রতিটি ক্লাস ৬০ মিনিট, একান্তে, আপনার নিজের গাড়িতে, আপনার গেট থেকে শুরু। সব ক্লাস ${num('bn', valid)} দিনের মধ্যে শেষ করতে হবে।`,
     payment: 'পুরো টাকা একবারে, অথবা প্রথম ক্লাসের আগে ৫০% ও চতুর্থ ক্লাসের আগে ৫০%। নগদ, বিকাশ বা ব্যাংক ট্রান্সফার।',
+    validity: `প্যাকেজের সব ক্লাস প্রথম ক্লাস থেকে ${num('bn', valid)} দিনের মধ্যে শেষ করতে হবে।`,
     topUp: (h: string, p: string) => `Core বা VIP-এর পরে আরও অনুশীলন লাগবে? ${h}টি অতিরিক্ত ক্লাস ${p}।`,
     tiers: {
       diagnostic: { name: 'ট্রায়াল ক্লাস', duration: '১টি ক্লাস', tagline: 'প্যাকেজ নেওয়ার আগে একটি ক্লাস করে দেখুন', cta: 'ট্রায়াল ক্লাস বুক করুন',
@@ -213,6 +223,8 @@ const bn: typeof en = {
       ['আগে কি BRTA লার্নার পারমিট লাগবে?', 'পাবলিক রাস্তায় চালাতে বৈধ BRTA লার্নার পারমিট বা লাইসেন্স লাগবে। এখনো না থাকলে আমরা গেটওয়ালা ব্যক্তিগত গলিতে শুরু করি এবং অনলাইনে ই-লার্নার পারমিটের আবেদনে সাহায্য করি।'],
       ['শেখার সময় আমার ড্রাইভার কি জেনে যাবেন?', 'আপনি না বললে নয়। ক্লাসের সময় আপনি ঠিক করেন, তাই ড্রাইভারের ডিউটি শুরুর আগেই হতে পারে।'],
       ['সময় বদলাতে হলে?', `অন্তত ${num('bn', resched)} ঘণ্টা আগে WhatsApp-এ জানালে ক্লাসটি আপনার ${num('bn', valid)} দিনের মেয়াদের মধ্যে বিনা খরচে সরানো যাবে।`],
+      ['আমার গাড়ির ক্ষতি হলে খরচ কার?', 'আপনার, নিজের গাড়ি ও অন্যের ক্ষতি দুটোরই, যদি না তা আমার গুরুতর অবহেলায় ঘটে। শুরুর আগে গাড়ির ইন্স্যুরেন্স চালু থাকতে হবে। পুরো শর্ত নিরাপত্তা পেজে আছে।'],
+      ['ট্রায়ালের পরে কি প্যাকেজ নিতেই হবে?', `না। ${num('bn', d)} দিনের মধ্যে Core বা VIP নিলে ট্রায়ালের ফি দাম থেকে বাদ যাবে।`],
       ['কিস্তিতে কি টাকা দেওয়া যায়?', 'হ্যাঁ। একাধিক ঘণ্টার প্যাকেজ একবারে, অথবা প্রথম ক্লাসের আগে চুক্তির সময় ৫০% এবং চতুর্থ ক্লাসের আগে ৫০%, নগদ, বিকাশ বা ব্যাংক ট্রান্সফারে দেওয়া যায়।'],
     ],
   },
@@ -222,16 +234,26 @@ const bn: typeof en = {
     cta: 'ট্রায়াল ক্লাস বুক করুন',
     callback: 'WhatsApp-এ কল ব্যাক চান',
   },
-  footer: { coverage: 'গুলশান ১ ও ২, বনানী, বারিধারা DOHS', sessions: 'সুবিধামতো সময়, ভোর ৫–৭টা সুপারিশকৃত', terms: 'নিরাপত্তা ও দায়বদ্ধতার শর্তাবলি' },
+  footer: { coverage: 'গুলশান ১ ও ২, বনানী', sessions: 'সুবিধামতো সময়, ভোর ৫–৭টা সুপারিশকৃত', terms: 'নিরাপত্তা ও দায়বদ্ধতার শর্তাবলি' },
   modal: {
     note: 'আপনার সুবিধামতো যেকোনো সময়ে ক্লাস হয়। ভোর ৫–৭টা সবচেয়ে নিরাপদ: রাস্তা প্রায় ফাঁকা থাকে।',
     area: 'এলাকা', car: 'গাড়ির ধরন', time: 'পছন্দের শুরুর সময়', optional: '(ঐচ্ছিক)', none: 'কোনো পছন্দ নেই', close: 'বন্ধ করুন', submit: 'WhatsApp-এ এগিয়ে যান',
-    areas: ['গুলশান ১', 'গুলশান ২', 'বনানী', 'বারিধারা'],
+    areas: ['গুলশান ১', 'গুলশান ২', 'বনানী'],
     cars: ['অটোমেটিক সেডান', 'অটোমেটিক SUV', 'ম্যানুয়াল'],
     times: ['ভোর ৫:০০', 'ভোর ৫:৩০', 'সকাল ৬:০০', 'অন্য সময় (WhatsApp-এ ঠিক করব)'],
   },
+  steps: {
+    title: 'মেসেজ করার পর কী হয়',
+    n: (i: number) => num('bn', i),
+    items: [
+      ['সময় ঠিক করি', 'আপনার এলাকা, গাড়ি আর সুবিধামতো সময় WhatsApp-এ জানান।'],
+      ['আপনার গেটে আসি', 'শুরুর আগে আপনি আমার NID দেখেন।'],
+      ['স্বাক্ষর ও পেমেন্ট', 'আমরা দুজনে এক পাতার নিরাপত্তা চুক্তিতে স্বাক্ষর করি, আর আপনি ট্রায়াল ক্লাসের ফি দেন।'],
+      ['আপনি চালান', 'নিজের গাড়িতে ৬০ মিনিট চালানোর পর কোথায় উন্নতি দরকার তা বলে দিই। তারপর প্যাকেজ নেবেন কি না, সিদ্ধান্ত আপনার।'],
+    ],
+  },
   teaser: { title: 'শুরু করার তিনটি উপায়', more: 'প্যাকেজের পুরো বিবরণ দেখুন' },
-  pkgPage: { h1: 'OwnWheel প্যাকেজ', sub: 'প্রতিটি ক্লাস ৬০ মিনিট, একান্তে, আপনার নিজের গাড়িতে, আপনার পছন্দের সময়ে আপনার গেট থেকে শুরু। ভোর ৫–৭টা সুপারিশকৃত।', back: '← হোমে ফিরুন' },
+  pkgPage: { h1: 'প্যাকেজ ও মূল্য', sub: 'প্রতিটি ক্লাস ৬০ মিনিট, একান্তে, আপনার নিজের গাড়িতে, আপনার পছন্দের সময়ে আপনার গেট থেকে শুরু। ভোর ৫–৭টা সুপারিশকৃত।', back: '← হোমে ফিরুন' },
   terms: {
     h1: 'নিরাপত্তা ও দায়বদ্ধতার শর্তাবলি',
     sub: 'প্রথম ক্লাসের আগে আমরা দুজনে যে চুক্তিতে স্বাক্ষর করি, তার মূল বিষয়গুলো। পুরো কপির জন্য WhatsApp-এ জানান।',
@@ -244,7 +266,7 @@ const bn: typeof en = {
       ['ক্লাস চলাকালীন', [
         'নতুনরা কম ট্রাফিকের সময়ে শান্ত আবাসিক রাস্তায় শুরু করেন, তারপর মেইন রোড ও পার্কিংয়ে যান।',
         'আমার মুখের নির্দেশনা সঙ্গে সঙ্গে মানতে হবে। জরুরি অবস্থায় আমি হ্যান্ডব্রেক টানতে বা স্টিয়ারিংয়ে সাহায্য করতে পারি।',
-        'নিরাপত্তা ও রিভিউয়ের জন্য ক্লাস ক্যামেরায় রেকর্ড হতে পারে। ফুটেজ গোপন থাকে এবং আপনার লিখিত অনুমতি ছাড়া কখনো শেয়ার করা হয় না।',
+        'নিরাপত্তা ও রিভিউয়ের জন্য প্রতিটি ক্লাস রোড ক্যামেরায় রেকর্ড হয়। চুক্তি অনুযায়ী গাড়ির ভেতরের ভিডিও ও শব্দও রেকর্ড করা যেতে পারে। ফুটেজ গোপন থাকে এবং আপনার লিখিত অনুমতি ছাড়া কখনো প্রকাশ করা হয় না।',
       ]],
       ['দায়িত্ব কার', [
         'ড্রাইভিং শেখায় কিছু ঝুঁকি থাকে, এবং গাড়ি চালান আপনি নিজেই।',

@@ -2,6 +2,7 @@ import { Hero } from '../sections/Hero'
 import { Comparison } from '../sections/Comparison'
 import { Safety } from '../sections/Safety'
 import { Mentor } from '../sections/Mentor'
+import { Steps } from '../sections/Steps'
 import { PackagesTeaser } from '../sections/PackagesTeaser'
 import { Faq } from '../sections/Faq'
 
@@ -13,6 +14,7 @@ export function HomePage() {
       <Comparison />
       <Safety />
       <Mentor />
+      <Steps />
       <PackagesTeaser />
       <Faq />
     </>

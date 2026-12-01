@@ -5,11 +5,19 @@ import { tk } from '../content/copy'
 import { useLang } from '../i18n'
 import { WaLink, btnPrimary } from './ui'
 
-/** Phone-only booking bar. On the home page it appears once the hero buttons scroll away. */
+/** Phone-only booking bar. Hidden while the hero or closing buttons are on screen. */
 export function StickyBookBar({ page }: { page: string }) {
   const { lang, c } = useLang()
   const [pastHero, setPastHero] = useState(false)
-  const show = page !== 'home' || pastHero // other pages have no hero: always show
+  const [atClosing, setAtClosing] = useState(false)
+  const show = !atClosing && (page !== 'home' || pastHero) // other pages have no hero
+  useEffect(() => {
+    const closingButtons = document.getElementById('closing-cta')
+    if (!closingButtons) return
+    const io = new IntersectionObserver(([e]) => setAtClosing(e.isIntersecting))
+    io.observe(closingButtons)
+    return () => io.disconnect()
+  }, [])
   useEffect(() => {
     const heroButtons = document.getElementById('hero-cta')
     if (!heroButtons) return

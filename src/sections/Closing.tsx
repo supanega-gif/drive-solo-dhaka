@@ -13,7 +13,8 @@ export function Closing() {
       <div className="mx-auto max-w-6xl px-4 pt-20 pb-24 sm:px-6">
         <h2 className="wide max-w-3xl text-4xl leading-tight font-extrabold sm:text-5xl">{c.close.title}</h2>
         <p className="mt-4 max-w-xl text-lg text-ink-soft">{c.close.sub}</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        {/* StickyBookBar watches this id */}
+        <div id="closing-cta" className="mt-8 flex flex-col gap-3 sm:flex-row">
           <WaLink msg={c.wa.diagnostic(price)} className={btnPrimary}>
             <MessageCircle className="size-5 shrink-0" aria-hidden /> {c.close.cta} · {price}
           </WaLink>

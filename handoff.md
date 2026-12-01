@@ -51,6 +51,8 @@ Repo: github.com/supanega-gif/drive-solo-dhaka, on the `main` branch (also at `/
 
 **2026-12-02, Playwright check (320, 375 and 1280 px, English and Bangla, all pages):** fixed the brown, hard-to-read Core card on the home page; shared links like `/#faq` now land on their section; the menu highlight works after visiting another page; Bangla headings have room for vowel signs; phone links are at least 44px tall; link-preview text no longer says 6–8 AM; the logo is named "OwnWheel" for screen readers.
 
+**2026-12-02, copy and flow:** recording wording matches the agreement (road camera always; inside video/sound allowed); driving-school claims softened; FAQ on damage and on the trial; Baridhara removed (agreement says Gulshan / Banani); repeated packages intro removed; sticky bar hides at the closing buttons; new "What happens after you message" section. FAQ answers still needed from the owner: refunds, rain, ride-alongs, women clients.
+
 Earlier:
 
 1. "Safety" in the menu now opens its own page with the full terms.
@@ -80,7 +82,7 @@ Earlier:
    - the hero: set `heroPhoto` in `site.ts`; it's shown 5:4 and cropped
    - the mentor: set `mentorPhoto`; it's shown 4:5
    Show the owner the pick before publishing.
-2. **Clear up contradictions (owner decides):** the Safety section says every session is recorded, but the terms page says lessons "may be" recorded. `DESIGN.md` still mentions 6–8 AM, and `.impeccable/surfaces/src-app-tsx.md` still lists a BRTA licence as proof; ignore both lines.
+2. **Clear up contradictions (owner decides):** `DESIGN.md` still mentions 6–8 AM, and `.impeccable/surfaces/src-app-tsx.md` still lists a BRTA licence as proof; ignore both lines.
 3. **Wording:** use the owner's real WhatsApp messages and the `copywriting` / `copy-editing` skills to make the text sound like Ahnaf. Get a native speaker to proofread the Bangla.
 4. **Fix the owner's agreement document (Google Doc):**
    - Section 3 still says "6:00–8:00 AM"; change it to flexible times.
