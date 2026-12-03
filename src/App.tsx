@@ -5,7 +5,7 @@ import { copy, type Lang } from './content/copy'
 import { LangContext } from './i18n'
 import { Header } from './components/Header'
 import { BookingModal } from './components/BookingModal'
-import { PageTransition, SWAP_MS } from './components/PageTransition'
+import { PageTransition, timing } from './components/PageTransition'
 import { StickyBookBar } from './components/StickyBookBar'
 import { HomePage } from './pages/HomePage'
 import { PackagesPage } from './pages/PackagesPage'
@@ -55,9 +55,10 @@ export default function App() {
       if (currentPage() === shown.current) return show() // same page: just scroll to the section
       // another page: the car animation runs, and the page swaps while the smoke covers the screen
       setTransition(Date.now())
-      swap = setTimeout(show, SWAP_MS)
+      const t = timing()
+      swap = setTimeout(show, t.swap)
       clearTimeout(end)
-      end = setTimeout(() => setTransition(0), 1000)
+      end = setTimeout(() => setTransition(0), t.end)
     }
     addEventListener('hashchange', onHashChange)
     return () => { removeEventListener('hashchange', onHashChange); clearTimeout(swap); clearTimeout(end) }

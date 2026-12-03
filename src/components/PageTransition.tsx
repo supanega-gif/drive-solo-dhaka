@@ -1,12 +1,16 @@
 // The page-change animation: a sedan races right to left, its wheels throw smoke over the screen,
 // and the smoke clears to show the new page. App swaps the page at SWAP_MS, while the smoke covers it.
-export const SWAP_MS = 500
+// Phones get a slower run (1.4s instead of 1s) with half the smoke puffs, so it stays smooth and light.
+const phone = () => matchMedia('(max-width: 767px)').matches
+export const timing = () => (phone() ? { swap: 700, end: 1400 } : { swap: 500, end: 1000 })
 
-// Smoke puffs in a 6 x 4 grid. Each column starts just after the car's rear wheel passes it.
-const puffs = Array.from({ length: 24 }, (_, i) => {
-  const col = i % 6, row = Math.floor(i / 6)
-  return { left: `${col * 20}%`, top: `${row * 33}%`, delay: `${(5 - col) * 0.06 + 0.04 + (row % 2) * 0.02}s`, tone: (col + row) % 3 }
-})
+// Smoke puffs in a grid (6 x 4 on computers, 4 x 3 on phones). Each column starts just after the car's rear wheel passes it.
+function makePuffs(cols: number, rows: number, speed: number) {
+  return Array.from({ length: cols * rows }, (_, i) => {
+    const col = i % cols, row = Math.floor(i / cols)
+    return { left: `${(col * 100) / (cols - 1)}%`, top: `${(row * 100) / (rows - 1)}%`, delay: `${((cols - 1 - col) * (0.3 / (cols - 1)) + 0.04 + (row % 2) * 0.02) * speed}s`, tone: (col + row) % 3 }
+  })
+}
 
 function Wheel({ x }: { x: number }) {
   return (
@@ -30,7 +34,7 @@ export function PageTransition() {
     <div className="pt-root" aria-hidden>
       <div className="pt-skid" style={{ top: 'calc(50vh + 14vw)' }} />
       <div className="pt-skid" style={{ top: 'calc(50vh + 14vw + 10px)' }} />
-      {puffs.map((p, i) => (
+      {(phone() ? makePuffs(4, 3, 1.4) : makePuffs(6, 4, 1)).map((p, i) => (
         <span key={i} className={`pt-puff pt-tone${p.tone}`} style={{ left: p.left, top: p.top, animationDelay: p.delay }} />
       ))}
       <svg className="pt-car" viewBox="0 0 640 200">

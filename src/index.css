@@ -34,7 +34,8 @@ p, li { text-wrap: pretty; }
 }
 
 /* Page-change animation (components/PageTransition.tsx). Total 1s; the page swaps at 0.5s under the smoke. */
-.pt-root { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+.pt-root { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; contain: strict; }
+.pt-car, .pt-puff { will-change: transform, opacity; } /* own GPU layers: moving them never repaints the page */
 .pt-car {
   position: absolute; left: 0; top: calc(50vh - 15.6vw); width: 100vw; /* full screen width, centred */
   animation: pt-drive 0.38s cubic-bezier(0.3, 0, 0.7, 1) both;
@@ -60,8 +61,15 @@ p, li { text-wrap: pretty; }
   60% { transform: scale(1.05); opacity: 1; }
   100% { transform: scale(1.3); opacity: 0; }
 }
+/* phones: the same animation at 1.4x the length; App's timing() matches */
+@media (max-width: 767px) {
+  .pt-car { animation-duration: 0.53s; }
+  .pt-spin { animation-duration: 0.13s; }
+  .pt-skid { animation-duration: 1.4s; }
+  .pt-puff { animation-duration: 0.84s; width: 60vmax; height: 60vmax; margin: -30vmax 0 0 -30vmax; } /* fewer, bigger puffs */
+}
 @media (prefers-reduced-motion: reduce) {
-  .pt-car, .pt-skid { height: max(5px, 0.8vw); display: none; }
+  .pt-car, .pt-skid { display: none; }
   .pt-puff { animation: pt-fade 1s ease both !important; animation-delay: 0s !important; }
   @keyframes pt-fade { 0%, 100% { opacity: 0; transform: none; } 45%, 55% { opacity: 1; transform: none; } }
 }
