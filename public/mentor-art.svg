@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- driver's-seat view at dawn: windscreen, quiet two-way road, steering wheel -->
+  <rect width="400" height="500" fill="#C9D6E3"/>
+  <rect y="120" width="400" height="90" fill="#F0C7A8"/>
+  <circle cx="250" cy="175" r="34" fill="#FBEFE4"/>
+  <path d="M0 200 Q60 182 120 196 T240 192 T400 196 V230 H0Z" fill="#8FB39A"/>
+  <g fill="#5E8A6E"><circle cx="40" cy="196" r="20"/><circle cx="80" cy="200" r="14"/><circle cx="330" cy="194" r="22"/><circle cx="372" cy="200" r="15"/></g>
+  <path d="M0 230 H400 V330 H0Z" fill="#3C4A5C"/>
+  <path d="M200 230 L196 330 M200 230 L204 330" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 12"/>
+  <path d="M0 330 L170 230 H230 L400 330Z" fill="#4A5869"/>
+  <path d="M199 236 V250 M198 262 V282 M197 296 V326" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="226" y="246" width="30" height="13" rx="3" fill="#E2643B"/><rect x="230" y="240" width="20" height="8" rx="2" fill="#E2643B"/>
+  <!-- car interior -->
+  <path d="M0 0 H400 V110 Q200 70 0 110Z" fill="#1E2A3A"/>
+  <path d="M0 0 L60 0 L0 330Z M400 0 L340 0 L400 330Z" fill="#1E2A3A"/>
+  <rect x="170" y="78" width="60" height="18" rx="6" fill="#2E3B4D"/>
+  <path d="M0 330 Q200 300 400 330 V500 H0Z" fill="#1E2A3A"/>
+  <path d="M0 340 Q200 312 400 340" stroke="#2E3B4D" stroke-width="6" fill="none"/>
+  <g transform="translate(200 450)">
+    <circle r="110" fill="none" stroke="#141C28" stroke-width="22"/>
+    <path d="M-108 0 Q0 -40 108 0" stroke="#141C28" stroke-width="22" fill="none"/>
+    <path d="M0 20 V110" stroke="#141C28" stroke-width="24"/>
+    <circle r="26" fill="#E2643B"/>
+  </g>
+</svg>

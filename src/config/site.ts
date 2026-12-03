@@ -11,7 +11,7 @@ export const site = {
 
   // Leave empty until real ones exist: the page shows a placeholder box instead.
   heroPhoto: 'hero-road.svg', // file name of the hero photo in /public (shown 5:4, cropped to fit)
-  mentorPhoto: 'mentor.jpg', // file name of a photo in /public, e.g. 'mentor.jpg'
+  mentorPhoto: 'mentor-art.svg', // file name of a photo in /public, e.g. 'mentor.jpg'
   videoUrl: '', // link to a client video
   // Visit counting (goatcounter.com, free, no cookies). Put your GoatCounter code here, e.g. 'ownwheel'
   // for ownwheel.goatcounter.com. Empty = no counting.
