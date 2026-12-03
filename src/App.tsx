@@ -1,10 +1,11 @@
 // App shell: language, which page is showing, and the booking form.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Tier } from './config/site'
 import { copy, type Lang } from './content/copy'
 import { LangContext } from './i18n'
 import { Header } from './components/Header'
 import { BookingModal } from './components/BookingModal'
+import { PageTransition, SWAP_MS } from './components/PageTransition'
 import { StickyBookBar } from './components/StickyBookBar'
 import { HomePage } from './pages/HomePage'
 import { PackagesPage } from './pages/PackagesPage'
@@ -39,14 +40,27 @@ export default function App() {
   }, [])
 
   const [page, setPage] = useState(currentPage)
+  const shown = useRef(page) // the page on screen, read by the hashchange handler
+  const [transition, setTransition] = useState(0) // key of the running page-change animation, 0 = none
   useEffect(() => {
-    const onHashChange = () => {
-      setPage(currentPage())
-      if (currentPage() !== 'home') scrollTo(0, 0)
+    let swap = 0, end = 0
+    const show = () => {
+      shown.current = currentPage()
+      setPage(shown.current)
+      if (shown.current !== 'home') scrollTo(0, 0)
       else requestAnimationFrame(scrollToSection)
     }
+    const onHashChange = () => {
+      clearTimeout(swap)
+      if (currentPage() === shown.current) return show() // same page: just scroll to the section
+      // another page: the car animation runs, and the page swaps while the smoke covers the screen
+      setTransition(Date.now())
+      swap = setTimeout(show, SWAP_MS)
+      clearTimeout(end)
+      end = setTimeout(() => setTransition(0), 1000)
+    }
     addEventListener('hashchange', onHashChange)
-    return () => removeEventListener('hashchange', onHashChange)
+    return () => { removeEventListener('hashchange', onHashChange); clearTimeout(swap); clearTimeout(end) }
   }, [])
 
   const [booking, setBooking] = useState<Tier | null>(null) // package open in the booking form
@@ -64,6 +78,7 @@ export default function App() {
         <Footer />
         <BookingModal tier={booking} onClose={() => setBooking(null)} />
         <StickyBookBar page={page} />
+        {transition > 0 && <PageTransition key={transition} />}
       </div>
     </LangContext.Provider>
   )
