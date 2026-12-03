@@ -13,6 +13,10 @@ export const site = {
   heroPhoto: 'hero-road.svg', // file name of the hero photo in /public (shown 5:4, cropped to fit)
   mentorPhoto: '', // file name of a photo in /public, e.g. 'mentor.jpg'
   videoUrl: '', // link to a client video
+  // Visit counting (goatcounter.com, free, no cookies). Put your GoatCounter code here, e.g. 'ownwheel'
+  // for ownwheel.goatcounter.com. Empty = no counting.
+  goatcounter: '',
+
   testimonials: [] as { quote: string; name: string; detail?: string }[], // real quotes only, never invented
 
   // Names, features and button text for each id are in copy.ts under pricing.tiers.

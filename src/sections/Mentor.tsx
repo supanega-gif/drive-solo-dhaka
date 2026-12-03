@@ -18,13 +18,10 @@ export function Mentor() {
           <h3 className="wide text-3xl font-extrabold">{m.name}</h3>
           <p className="mt-3 max-w-xl text-lg text-ink-soft">{m.bio}</p>
           <p className="mt-6 max-w-xl text-lg"><strong className="font-bold">{count}</strong>{rest}</p>
-          <div className="mt-8">
-            {site.videoUrl ? (
-              <a href={site.videoUrl} target="_blank" rel="noopener" className="font-semibold underline decoration-2 underline-offset-4">{m.watch}</a>
-            ) : (
-              <Placeholder ratio="aspect-video" note={m.videoSlot} />
-            )}
-          </div>
+          {/* no empty box while there is no video yet */}
+          {site.videoUrl && (
+            <a href={site.videoUrl} target="_blank" rel="noopener" className="mt-8 inline-block font-semibold underline decoration-2 underline-offset-4">{m.watch}</a>
+          )}
           {site.testimonials.map((t) => (
             <figure key={t.name} className="mt-8">
               <blockquote className="text-lg">"{t.quote}"</blockquote>

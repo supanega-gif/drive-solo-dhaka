@@ -1,4 +1,5 @@
 // Small building blocks shared by every section.
+import { count } from '../analytics'
 import type { ReactNode } from 'react'
 import { waLink } from '../config/site'
 
@@ -10,7 +11,7 @@ export const btnQuiet =
 /** A link that opens WhatsApp with `msg` already typed. */
 export function WaLink({ msg, className, children }: { msg: string; className: string; children: ReactNode }) {
   return (
-    <a href={waLink(msg)} target="_blank" rel="noopener" className={className}>
+    <a href={waLink(msg)} target="_blank" rel="noopener" className={className} onClick={() => count('whatsapp-click', true)}>
       {children}
     </a>
   )
