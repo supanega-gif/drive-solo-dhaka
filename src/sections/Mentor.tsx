@@ -10,7 +10,7 @@ export function Mentor() {
     <Section id="mentor" title={m.title}>
       <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-start">
         {site.mentorPhoto ? (
-          <img src={import.meta.env.BASE_URL + site.mentorPhoto} alt={m.name} className="aspect-[4/5] w-full rounded-xl object-cover" />
+          <img src={import.meta.env.BASE_URL + site.mentorPhoto} alt={m.name} className="aspect-[4/5] w-full max-w-sm rounded-xl object-cover" />
         ) : (
           <Placeholder ratio="aspect-[4/5] max-h-[28rem]" note={m.photoSlot} />
         )}
