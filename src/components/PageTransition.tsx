@@ -28,20 +28,20 @@ function Wheel({ x }: { x: number }) {
 export function PageTransition() {
   return (
     <div className="pt-root" aria-hidden>
-      <div className="pt-skid" style={{ top: 'calc(58vh + min(15vw, 120px))' }} />
-      <div className="pt-skid" style={{ top: 'calc(58vh + min(15vw, 120px) + 10px)' }} />
+      <div className="pt-skid" style={{ top: 'calc(50vh + 14vw)' }} />
+      <div className="pt-skid" style={{ top: 'calc(50vh + 14vw + 10px)' }} />
       {puffs.map((p, i) => (
         <span key={i} className={`pt-puff pt-tone${p.tone}`} style={{ left: p.left, top: p.top, animationDelay: p.delay }} />
       ))}
       <svg className="pt-car" viewBox="0 0 640 200">
         {/* the hero sedan, mirrored so it faces left */}
         <g transform="translate(640 0) scale(-1 1)">
-          <path d="M10 96 Q8 78 24 75 L122 69 Q164 18 204 8 Q280 0 346 6 Q372 9 394 26 L448 70 L596 82 Q624 86 630 104 L634 140 Q634 158 620 160 L22 160 Q8 158 7 142 Z" fill="#FFFFFF" />
-          <path d="M7 124 L633 124 L634 142 Q634 158 620 160 L22 160 Q8 158 7 142 Z" fill="#C9D6E3" />
+          <path d="M10 96 Q8 78 24 75 L122 69 Q164 18 204 8 Q280 0 346 6 Q372 9 394 26 L448 70 L596 82 Q624 86 630 104 L634 140 Q634 158 620 160 L22 160 Q8 158 7 142 Z" fill="#E2643B" />
+          <path d="M7 124 L633 124 L634 142 Q634 158 620 160 L22 160 Q8 158 7 142 Z" fill="#B84A26" />
           <path d="M138 69 Q170 28 206 17 L262 13 V70 Z M272 13 L340 14 Q362 16 380 32 L424 70 H272 Z" fill="#1E2A3A" />
-          <path d="M267 12 V156 M134 72 Q140 92 170 100 M428 72 Q442 108 432 154 M12 100 H630" stroke="#8FA2B6" strokeWidth="2.5" fill="none" />
-          <rect x="6" y="82" width="30" height="22" rx="4" fill="#E2643B" />
-          <rect x="604" y="90" width="26" height="16" rx="4" fill="#F0C7A8" />
+          <path d="M267 12 V156 M134 72 Q140 92 170 100 M428 72 Q442 108 432 154 M12 100 H630" stroke="#9E3F20" strokeWidth="2.5" fill="none" />
+          <rect x="6" y="82" width="30" height="22" rx="4" fill="#C0261C" />
+          <rect x="604" y="90" width="26" height="16" rx="4" fill="#FFF4D6" />
           <path d="M98 160 a54 54 0 0 1 108 0 Z M466 160 a54 54 0 0 1 108 0 Z" fill="#1E2A3A" />
           <Wheel x={152} />
           <Wheel x={520} />

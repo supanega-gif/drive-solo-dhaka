@@ -36,13 +36,13 @@ p, li { text-wrap: pretty; }
 /* Page-change animation (components/PageTransition.tsx). Total 1s; the page swaps at 0.5s under the smoke. */
 .pt-root { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
 .pt-car {
-  position: absolute; left: 0; top: 58vh; width: min(70vw, 560px);
+  position: absolute; left: 0; top: calc(50vh - 15.6vw); width: 100vw; /* full screen width, centred */
   animation: pt-drive 0.38s cubic-bezier(0.3, 0, 0.7, 1) both;
 }
 @keyframes pt-drive { from { transform: translateX(100vw); } to { transform: translateX(-110%); } }
 .pt-spin { animation: pt-spin 0.09s linear infinite; }
 @keyframes pt-spin { to { transform: rotate(-360deg); } }
-.pt-skid {
+.pt-skid { height: max(5px, 0.8vw);
   position: absolute; left: 0; right: 0; height: 5px; background: var(--color-ink); border-radius: 3px; opacity: 0.55;
   transform-origin: right; animation: pt-skid 1s ease-out both;
 }
@@ -61,7 +61,7 @@ p, li { text-wrap: pretty; }
   100% { transform: scale(1.3); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pt-car, .pt-skid { display: none; }
+  .pt-car, .pt-skid { height: max(5px, 0.8vw); display: none; }
   .pt-puff { animation: pt-fade 1s ease both !important; animation-delay: 0s !important; }
   @keyframes pt-fade { 0%, 100% { opacity: 0; transform: none; } 45%, 55% { opacity: 1; transform: none; } }
 }
