@@ -6,7 +6,8 @@ export const site = {
   whatsappDisplay: '01922603331',
   mentoredCount: '4+',
   rescheduleNoticeHours: 10,
-  packageValidityDays: 45,
+  packageValidityDays: 45, // Core
+  vipValidityDays: 90,
   creditDays: 7, // the diagnostic fee is credited if the client buys a package within this many days
 
   // Leave empty until real ones exist: the page shows a placeholder box instead.
@@ -21,11 +22,11 @@ export const site = {
 
   // Names, features and button text for each id are in copy.ts under pricing.tiers.
   tiers: [
-    { id: 'diagnostic', price: 1200, popular: false },
-    { id: 'core', price: 15000, popular: true },
-    { id: 'vip', price: 22000, popular: false },
+    { id: 'diagnostic', price: 1700, popular: false },
+    { id: 'core', price: 13000, popular: true },
+    { id: 'vip', price: 25000, popular: false },
   ] as const,
-  topUp: { hours: 5, price: 6500 },
+  topUp: { hours: 5, price: 5500 },
 }
 
 export type Tier = (typeof site.tiers)[number]

@@ -22,13 +22,13 @@ Lessons happen in your own car, from your own gate, on your own streets, at a ti
 - Teaching areas (owner, 2026-12-02): Gulshan, Banani, Mohakhali, Dhaka Cantonment, Dhanmondi only.
 - No refunds, except unused lessons if the mentor cannot finish them; days may be extended after the reason is verified. Lessons go ahead in rain; flooded roads or storms are rescheduled free. Family may join some lessons, not all.
 - Women can book: family member always welcome at the first lesson, full daylight times, live location sharing, NID and driving licence on WhatsApp beforehand. Inside recording includes sound.
-- Reschedule with 10 hours' notice. Packages are valid for 45 days.
+- Reschedule with 10 hours' notice. Core is valid for 45 days, VIP for 90 days.
 
 ## Capabilities and Constraints
 - Single static page, Vite + React + TypeScript + Tailwind, hosted on GitHub Pages under `/drive-solo-dhaka/`. Settings in `src/config/site.ts`, all text in `src/content/copy.ts`; see README for the file map.
 - English by default, with a Bangla (বাংলা) switch in the header. All text lives in `src/copy.ts`. Mentor: Ahnaf Akbar (real name, shown for trust).
 - Every lesson is 90 minutes (owner, 2026-12-03).
-- Packages: Diagnostic ৳1,200 (1 lesson, fully credited toward Core or VIP within 7 days), Core ৳15,000 (10 lessons), VIP ৳22,000 (15 lessons), Top-up ৳6,500 (5 lessons, active clients only).
+- Packages (owner, 2026-12-03): Trial ৳1,700 (1 lesson, fully credited toward Core or VIP within 7 days), Core ৳13,000 (11 lessons, "From zero to road-ready"), VIP ৳25,000 (25 lessons, "From zero to confident anywhere"), Top-up ৳5,500 (5 lessons, active clients only). Never "race ready".
 - Undecided: domain, the terms page.
 
 ## Brand Commitments
