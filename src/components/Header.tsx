@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, MessageCircle } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import { useLang } from '../i18n'
 import { Logo } from './Logo'
 import { WaLink } from './ui'
@@ -10,7 +10,6 @@ const underline = 'underline decoration-ink decoration-[3px]'
 
 export function Header({ page }: { page: string }) {
   const { lang, c, setLang } = useLang()
-  const [open, setOpen] = useState(false)
   const [inView, setInView] = useState('') // home-page section currently on screen
   const active = location.hash.startsWith('#/') ? location.hash : inView
 
@@ -29,7 +28,6 @@ export function Header({ page }: { page: string }) {
     <a
       key={href}
       href={href}
-      onClick={() => setOpen(false)}
       aria-current={active === href ? 'location' : undefined}
       className={`font-medium underline-offset-8 ${className} ${active === href ? underline : ''}`}
     >
@@ -56,22 +54,21 @@ export function Header({ page }: { page: string }) {
           >
             {c.switchTo}
           </button>
-          <button
-            className="flex size-11 items-center justify-center rounded-md lg:hidden"
-            aria-label={open ? c.menuClose : c.menuOpen}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
         </div>
       </div>
-      {open && (
-        <nav id="mobile-menu" className="border-t border-ink/15 px-4 pb-4 lg:hidden" aria-label="Mobile">
-          {links.map((href, i) => navLink(href, i, 'block py-3 text-lg'))}
-        </nav>
-      )}
+      {/* phones: every link always visible, one tap each; scrolls sideways if a language runs long */}
+      <nav className="flex gap-0.5 overflow-x-auto border-t border-ink/15 px-1 py-1.5 sm:px-2 lg:hidden" aria-label="Mobile">
+        {links.map((href, i) => (
+          <a
+            key={href}
+            href={href}
+            aria-current={active === href ? 'location' : undefined}
+            className={`flex min-h-11 shrink-0 grow items-center justify-center whitespace-nowrap rounded-full px-2 text-sm font-semibold sm:px-3 ${active === href ? 'bg-ink text-paper' : 'hover:bg-ink/5'}`}
+          >
+            {c.nav[i]}
+          </a>
+        ))}
+      </nav>
     </header>
   )
 }
