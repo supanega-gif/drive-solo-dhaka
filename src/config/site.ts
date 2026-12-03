@@ -15,7 +15,7 @@ export const site = {
   videoUrl: '', // link to a client video
   // Visit counting (goatcounter.com, free, no cookies). Put your GoatCounter code here, e.g. 'ownwheel'
   // for ownwheel.goatcounter.com. Empty = no counting.
-  goatcounter: '',
+  goatcounter: 'ownwheel',
 
   testimonials: [] as { quote: string; name: string; detail?: string }[], // real quotes only, never invented
 
